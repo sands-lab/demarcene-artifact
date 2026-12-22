@@ -1,0 +1,11 @@
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+**/target/
+third_party/
+.DS_Store
+*.tar.gz
+*.tgz

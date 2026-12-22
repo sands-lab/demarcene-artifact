@@ -1,0 +1,197 @@
+{
+  "hardware": "ROCS cluster-node (exclusive node allocation, 256 CPU cores, 1.5 TB RAM, local NVMe, 5-trial median+IQR)",
+  "batch_runs": {
+    "e1": 101524,
+    "e2_candidates": 101531,
+    "e2_baseline_ref": 101532
+  },
+  "e1_specfs": {
+    "i_meta": {
+      "unit": "ops/s",
+      "tmpfs": {
+        "tput_med": 55809.06,
+        "tput_iqr": 1050.645,
+        "p99_us_med": 141.65,
+        "p99_us_iqr": 23.305
+      },
+      "null_fuse": {
+        "tput_med": 36434.53,
+        "tput_iqr": 2198.245,
+        "p99_us_med": 157.98,
+        "p99_us_iqr": 27.065
+      },
+      "synth_best": {
+        "tput_med": 41103.87,
+        "tput_iqr": 1322.835,
+        "p99_us_med": 118.73,
+        "p99_us_iqr": 13.635,
+        "vs_null_fuse": 1.128,
+        "vs_tmpfs": 0.737
+      }
+    },
+    "i_io": {
+      "unit": "MB/s",
+      "tmpfs": {
+        "tput_med": 10576.76,
+        "tput_iqr": 88.12,
+        "p99_us_med": 31.1,
+        "p99_us_iqr": 0.385
+      },
+      "null_fuse": {
+        "tput_med": 2242.75,
+        "tput_iqr": 103.275,
+        "p99_us_med": 216.06,
+        "p99_us_iqr": 6.14
+      },
+      "synth_best": {
+        "tput_med": 1378.31,
+        "tput_iqr": 92.32,
+        "p99_us_med": 536.58,
+        "p99_us_iqr": 59.39,
+        "vs_null_fuse": 0.615,
+        "vs_tmpfs": 0.13
+      }
+    },
+    "i_general": {
+      "unit": "ops/s",
+      "tmpfs": {
+        "tput_med": 551814.1,
+        "tput_iqr": 3089.895,
+        "p99_us_med": 142.22,
+        "p99_us_iqr": 35.97
+      },
+      "null_fuse": {
+        "tput_med": 135084.65,
+        "tput_iqr": 11769.575,
+        "p99_us_med": 211.97,
+        "p99_us_iqr": 10.855
+      },
+      "synth_best": {
+        "tput_med": 86157.34,
+        "tput_iqr": 2491.0,
+        "p99_us_med": 544.77,
+        "p99_us_iqr": 20.48,
+        "vs_null_fuse": 0.638,
+        "vs_tmpfs": 0.156
+      }
+    }
+  },
+  "e2_verus_kv": {
+    "baseline_ref": {
+      "volatile_ops_per_sec": {
+        "n": 5,
+        "median": 12340.04,
+        "iqr": 53.005,
+        "trials": [
+          12340.04,
+          12340.29,
+          12237.5,
+          12339.87,
+          12343.09
+        ]
+      },
+      "volatile_p99_us": {
+        "n": 5,
+        "median": 167.67,
+        "iqr": 0.94,
+        "trials": [
+          167.67,
+          167.55,
+          168.77,
+          167.75,
+          167.09
+        ]
+      },
+      "filebacked_ops_per_sec": {
+        "n": 5,
+        "median": 7914.13,
+        "iqr": 31.585,
+        "trials": [
+          7919.69,
+          7886.43,
+          7914.13,
+          7938.65,
+          7908.74
+        ]
+      },
+      "filebacked_p99_us": {
+        "n": 5,
+        "median": 263.159,
+        "iqr": 4.13,
+        "trials": [
+          263.43,
+          265.87,
+          262.0,
+          259.04,
+          263.159
+        ]
+      },
+      "bytes_per_commit": {
+        "n": 5,
+        "median": 20608.0,
+        "iqr": 0.0,
+        "trials": [
+          20608.0,
+          20608.0,
+          20608.0,
+          20608.0,
+          20608.0
+        ]
+      }
+    },
+    "arm_a_pilot_4of4": {
+      "tier1_verdict": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "failure_class": "none"
+      },
+      "volatile_ops_s_med": 340041.56,
+      "volatile_ops_s_iqr": 421246.725,
+      "volatile_p99_us_med": 5.43,
+      "volatile_speedup_vs_ref": 27.56,
+      "filebacked_ops_s_med": 45240.08,
+      "filebacked_ops_s_iqr": 8528.485,
+      "filebacked_p99_us_med": 52.54,
+      "filebacked_speedup_vs_ref": 5.72,
+      "bytes_per_commit_med": 176.14,
+      "write_amp_reduction_vs_ref": 117.0
+    },
+    "arm_a_full_first_pass": {
+      "tier1_verdict": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "failure_class": "none"
+      },
+      "volatile_ops_s_med": 111704.77,
+      "volatile_ops_s_iqr": 1033.79,
+      "volatile_p99_us_med": 16.21,
+      "volatile_speedup_vs_ref": 9.05,
+      "filebacked_ops_s_med": 22610.28,
+      "filebacked_ops_s_iqr": 439.51,
+      "filebacked_p99_us_med": 97.859,
+      "filebacked_speedup_vs_ref": 2.86,
+      "bytes_per_commit_med": 264.0,
+      "write_amp_reduction_vs_ref": 78.1
+    },
+    "arm_a_full_best_opt": {
+      "tier1_verdict": {
+        "passed": false,
+        "tests_passed": 2,
+        "tests_total": 4,
+        "failure_class": "physics_blindness"
+      },
+      "volatile_ops_s_med": 560305.15,
+      "volatile_ops_s_iqr": 345760.24,
+      "volatile_p99_us_med": 3.12,
+      "volatile_speedup_vs_ref": 45.41,
+      "filebacked_ops_s_med": 89752.98,
+      "filebacked_ops_s_iqr": 1269.57,
+      "filebacked_p99_us_med": 23.74,
+      "filebacked_speedup_vs_ref": 11.34,
+      "bytes_per_commit_med": 192.7,
+      "write_amp_reduction_vs_ref": 106.9
+    }
+  }
+}

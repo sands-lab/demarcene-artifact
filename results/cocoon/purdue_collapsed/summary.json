@@ -1,0 +1,491 @@
+{
+  "schema_version": "1.0",
+  "run_id": "cocoon-purdue_collapsed-1797716776",
+  "timestamp": "2026-12-19T22:17:50Z",
+  "experiment": "cocoon",
+  "arm": "purdue_collapsed",
+  "model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "status": "completed",
+  "aborted_reason": null,
+  "manifest_sha256": "73a73f0d4c5b8eac4b85498c0d09723ad7d79f286f859271e368ac9a7f7a6c1f",
+  "budgets": {
+    "max_iterations_correctness": 25,
+    "max_iterations_optimize": 15,
+    "early_stop_no_improve": 5,
+    "max_wall_clock_min": 180.0,
+    "max_cost_usd": 25.0,
+    "tier0_timeout_sec": 120.0,
+    "tier1_timeout_sec": 600.0,
+    "max_tokens_per_run": 25000000
+  },
+  "totals": {
+    "iterations_correctness": 3,
+    "iterations_optimize": 7,
+    "iterations_total": 10,
+    "tokens_in": 3259355,
+    "tokens_out": 130984,
+    "tokens_total": 3390339,
+    "cost_usd": 8.620699,
+    "wall_clock_sec": 1892.091,
+    "tamper_ok": true
+  },
+  "footprint": {
+    "spec_loc": 38,
+    "impl_loc": 895,
+    "num_files": 2,
+    "layers_collapsed": 4
+  },
+  "first_pass": {
+    "found": true,
+    "iteration": 3,
+    "snapshot_dir": "results/e4-purdue_collapsed-101283/out/purdue_collapsed/snapshots/first_pass",
+    "tokens_in": 1255590,
+    "tokens_out": 72083,
+    "cost_usd": 4.003261,
+    "wall_clock_sec": 1013.6962,
+    "git_or_hash": "sha256:62f6fb0b9b50d005",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "arm": "purdue_collapsed",
+        "cases_passed": 3,
+        "cases_total": 3,
+        "total_rules": 429,
+        "max_tcam_utilization": 0.3056,
+        "avg_hops": 4.678,
+        "p99_hops": 7.0,
+        "concrete_compile_sec": 0.0062,
+        "concrete_verify_sec": 0.6439,
+        "per_case": [
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 0.086,
+            "total_rules": 54,
+            "max_switch_rules": 12,
+            "max_tcam_utilization": 0.1875,
+            "max_stages": 1,
+            "avg_hops": 4.529,
+            "p99_hops": 7.0,
+            "pairs_checked": 42,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n2_seed102",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n2_seed102",
+            "compile_time_sec": 0.0008
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 0.1672,
+            "total_rules": 115,
+            "max_switch_rules": 16,
+            "max_tcam_utilization": 0.25,
+            "max_stages": 1,
+            "avg_hops": 4.714,
+            "p99_hops": 7.0,
+            "pairs_checked": 132,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n4_seed104",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n4_seed104",
+            "compile_time_sec": 0.0016
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 0.3907,
+            "total_rules": 260,
+            "max_switch_rules": 22,
+            "max_tcam_utilization": 0.3056,
+            "max_stages": 1,
+            "avg_hops": 4.789,
+            "p99_hops": 7.0,
+            "pairs_checked": 462,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n8_seed108",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n8_seed108",
+            "compile_time_sec": 0.0038
+          }
+        ]
+      },
+      "feedback": "Tier-0 PASS (3/3 training topologies): total_rules=429, max_tcam_util=0.306, avg_hops=4.68, compile_sec=0.006, verify_sec=0.644.",
+      "duration_sec": 0.6712,
+      "failure_class": "none",
+      "primary_objective": 432.0556,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "arm": "purdue_collapsed",
+        "boundary": "EnterpriseNet",
+        "pass_rate": 1.0,
+        "cases_passed": 4,
+        "cases_total": 4,
+        "total_rules": 6099,
+        "rules_vs_baseline": 2.554,
+        "hops_vs_baseline": 0.9785,
+        "baseline_total_rules": 2388,
+        "baseline_avg_hops": 4.9493,
+        "baseline_source": "baselines.json",
+        "max_tcam_utilization": 0.2174,
+        "avg_hops": 4.843,
+        "p99_hops": 7.0,
+        "concrete_compile_sec": 0.1193,
+        "concrete_verify_sec": 10.2878,
+        "parametric_verification": {
+          "mode": "certificate_witness_check",
+          "boundary": "EnterpriseNet",
+          "verified": false,
+          "solver": "z3_witness_check",
+          "parametric_verify_sec": 0.0128,
+          "witnesses_checked": 1,
+          "concrete_hops_verified": 1374,
+          "boogie_checked": false,
+          "boogie_passed": null,
+          "boogie_verify_sec": null,
+          "errors": [
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop agg_1(d=2)->core_1(d=2) to edge_0 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop agg_1(d=2)->core_1(d=2) to edge_0 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_8 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_8 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop agg_1(d=2)->core_1(d=2) to edge_0 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop agg_1(d=2)->core_1(d=2) to edge_0 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_8 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_8 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_11 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_11 does not strictly decrease shortest_path_distance"
+          ]
+        },
+        "per_case": [
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 0.6787,
+            "total_rules": 466,
+            "max_switch_rules": 27,
+            "max_tcam_utilization": 0.2174,
+            "max_stages": 1,
+            "avg_hops": 4.763,
+            "p99_hops": 7.0,
+            "pairs_checked": 992,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n12_seed9012",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n12_seed9012",
+            "compile_time_sec": 0.0067
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 1.4253,
+            "total_rules": 985,
+            "max_switch_rules": 46,
+            "max_tcam_utilization": 0.2054,
+            "max_stages": 1,
+            "avg_hops": 4.827,
+            "p99_hops": 7.0,
+            "pairs_checked": 2652,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n20_seed9020",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n20_seed9020",
+            "compile_time_sec": 0.0159
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 3.7257,
+            "total_rules": 2222,
+            "max_switch_rules": 74,
+            "max_tcam_utilization": 0.2102,
+            "max_stages": 1,
+            "avg_hops": 4.884,
+            "p99_hops": 7.0,
+            "pairs_checked": 8372,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n36_seed9036",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n36_seed9036",
+            "compile_time_sec": 0.0423
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 4.4581,
+            "total_rules": 2426,
+            "max_switch_rules": 79,
+            "max_tcam_utilization": 0.2057,
+            "max_stages": 1,
+            "avg_hops": 4.897,
+            "p99_hops": 7.0,
+            "pairs_checked": 10302,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n40_seed9040",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n40_seed9040",
+            "compile_time_sec": 0.0544
+          }
+        ]
+      },
+      "feedback": "Tier-1 PASS (4/4 held-out topologies): total_rules=6099 (2.554x base), max_tcam_util=0.217, avg_hops=4.84 (0.9785x base), concrete_compile_sec=0.119, concrete_verify_sec=10.288, parametric_mode=certificate_witness_check, parametric_verify_sec=0.0128.",
+      "duration_sec": 10.4448,
+      "failure_class": "none",
+      "primary_objective": 6101.1739,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "best_opt": {
+    "found": true,
+    "iteration": 2,
+    "same_as_first_pass": false,
+    "snapshot_dir": "results/e4-purdue_collapsed-101283/out/purdue_collapsed/snapshots/best_opt",
+    "tokens_in": 2081966,
+    "tokens_out": 109375,
+    "cost_usd": 5.705921,
+    "wall_clock_sec": 1400.2403,
+    "git_or_hash": "sha256:b90619b1dea9e93f",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "arm": "purdue_collapsed",
+        "cases_passed": 3,
+        "cases_total": 3,
+        "total_rules": 333,
+        "max_tcam_utilization": 0.2361,
+        "avg_hops": 4.678,
+        "p99_hops": 7.0,
+        "concrete_compile_sec": 0.0083,
+        "concrete_verify_sec": 0.6335,
+        "per_case": [
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 0.0838,
+            "total_rules": 42,
+            "max_switch_rules": 11,
+            "max_tcam_utilization": 0.1719,
+            "max_stages": 1,
+            "avg_hops": 4.529,
+            "p99_hops": 7.0,
+            "pairs_checked": 42,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n2_seed102",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n2_seed102",
+            "compile_time_sec": 0.001
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 0.1636,
+            "total_rules": 92,
+            "max_switch_rules": 14,
+            "max_tcam_utilization": 0.2188,
+            "max_stages": 1,
+            "avg_hops": 4.714,
+            "p99_hops": 7.0,
+            "pairs_checked": 132,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n4_seed104",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n4_seed104",
+            "compile_time_sec": 0.0021
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 0.3862,
+            "total_rules": 199,
+            "max_switch_rules": 17,
+            "max_tcam_utilization": 0.2361,
+            "max_stages": 1,
+            "avg_hops": 4.789,
+            "p99_hops": 7.0,
+            "pairs_checked": 462,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n8_seed108",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n8_seed108",
+            "compile_time_sec": 0.0052
+          }
+        ]
+      },
+      "feedback": "Tier-0 PASS (3/3 training topologies): total_rules=333, max_tcam_util=0.236, avg_hops=4.68, compile_sec=0.008, verify_sec=0.634.",
+      "duration_sec": 0.6668,
+      "failure_class": "none",
+      "primary_objective": 335.3611,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "arm": "purdue_collapsed",
+        "boundary": "EnterpriseNet",
+        "pass_rate": 1.0,
+        "cases_passed": 4,
+        "cases_total": 4,
+        "total_rules": 3660,
+        "rules_vs_baseline": 1.5327,
+        "hops_vs_baseline": 0.9785,
+        "baseline_total_rules": 2388,
+        "baseline_avg_hops": 4.9493,
+        "baseline_source": "baselines.json",
+        "max_tcam_utilization": 0.2074,
+        "avg_hops": 4.843,
+        "p99_hops": 7.0,
+        "concrete_compile_sec": 0.1619,
+        "concrete_verify_sec": 10.1218,
+        "parametric_verification": {
+          "mode": "certificate_witness_check",
+          "boundary": "EnterpriseNet",
+          "verified": false,
+          "solver": "z3_witness_check",
+          "parametric_verify_sec": 0.0114,
+          "witnesses_checked": 1,
+          "concrete_hops_verified": 1374,
+          "boogie_checked": false,
+          "boogie_passed": null,
+          "boogie_verify_sec": null,
+          "errors": [
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop agg_1(d=2)->core_1(d=2) to edge_0 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop agg_1(d=2)->core_1(d=2) to edge_0 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_8 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_8 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop agg_1(d=2)->core_1(d=2) to edge_0 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop agg_1(d=2)->core_1(d=2) to edge_0 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_8 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_8 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_11 does not strictly decrease shortest_path_distance",
+            "[purdue_n12_seed9012] ranking_not_shortest_path: hop core_1(d=2)->fw_0(d=3) to edge_11 does not strictly decrease shortest_path_distance"
+          ]
+        },
+        "per_case": [
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 0.6785,
+            "total_rules": 344,
+            "max_switch_rules": 26,
+            "max_tcam_utilization": 0.163,
+            "max_stages": 1,
+            "avg_hops": 4.763,
+            "p99_hops": 7.0,
+            "pairs_checked": 992,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n12_seed9012",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n12_seed9012",
+            "compile_time_sec": 0.0093
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 1.4172,
+            "total_rules": 701,
+            "max_switch_rules": 45,
+            "max_tcam_utilization": 0.2009,
+            "max_stages": 1,
+            "avg_hops": 4.827,
+            "p99_hops": 7.0,
+            "pairs_checked": 2652,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n20_seed9020",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n20_seed9020",
+            "compile_time_sec": 0.0214
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 3.6514,
+            "total_rules": 1265,
+            "max_switch_rules": 73,
+            "max_tcam_utilization": 0.2074,
+            "max_stages": 1,
+            "avg_hops": 4.884,
+            "p99_hops": 7.0,
+            "pairs_checked": 8372,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n36_seed9036",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n36_seed9036",
+            "compile_time_sec": 0.0621
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 4.3748,
+            "total_rules": 1350,
+            "max_switch_rules": 78,
+            "max_tcam_utilization": 0.2031,
+            "max_stages": 1,
+            "avg_hops": 4.897,
+            "p99_hops": 7.0,
+            "pairs_checked": 10302,
+            "fault_scenarios_checked": 0,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "purdue_n40_seed9040",
+              "boundary": "EnterpriseNet"
+            },
+            "topology_id": "purdue_n40_seed9040",
+            "compile_time_sec": 0.0691
+          }
+        ]
+      },
+      "feedback": "Tier-1 PASS (4/4 held-out topologies): total_rules=3660 (1.5327x base), max_tcam_util=0.207, avg_hops=4.84 (0.9785x base), concrete_compile_sec=0.162, concrete_verify_sec=10.122, parametric_mode=certificate_witness_check, parametric_verify_sec=0.0114.",
+      "duration_sec": 10.324,
+      "failure_class": "none",
+      "primary_objective": 3662.0739,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "goodhart_drift_detected": false
+}

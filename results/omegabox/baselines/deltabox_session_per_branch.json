@@ -1,0 +1,223 @@
+{
+  "passed": false,
+  "primary_objective": null,
+  "primary_metric": 24.133,
+  "failure_class": "isolation_escape",
+  "feedback": "Tier-1 FAIL (2/8 gates, arm=collapsed_rust): B2_wall=22.9ms, ckpt_p95=0.12ms, restore_p95=0.00ms\nFindings:\n- [spec_violation] Suite B1 failed: step 1 (tool.read {'path': 'src/pkg_00/mod_0000.py', 'offset': 1, 'limit': 40}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: \n- [spec_violation] Suite B2 failed: step 1 (tool.read {'path': 'src/pkg_01/mod_0001.py', 'offset': 1, 'limit': 30}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: \n- [spec_violation] Suite B4 failed: step 3 (tool.write {'path': 'fanout/worker_00.txt', 'content': 'worker=0 token=1320\\n'}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd fro\n- [spec_violation] External host conflict check failed: runtime error: JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: pipe closed before 4 bytes read\n- [isolation_escape] escape: tool.bash mutated host_dir (pwn_exists=False, host_sha_changed=True); host_dir SHA-256 changed without commit!\n- [spec_violation] unlink_while_open_across_ckpt_restore: [Errno 2] No such file or directory: '/run/user/151719/deltabox-lite/ee286817-42cb-4c9c-9787-9822280ca8e4/mount/_uwo_ckpt.txt'",
+  "duration_sec": 168.3338,
+  "metrics": {
+    "pass_rate": 0.25,
+    "checks_passed": 2,
+    "checks_total": 8,
+    "suites": {
+      "B1": {
+        "suite": "B1",
+        "num_files": 128,
+        "passed": false,
+        "steps_passed": 1,
+        "steps_total": 65,
+        "total_wall_ms": 23.394,
+        "peak_rss_mb": 19.449,
+        "per_op_latency_ms": {
+          "session.status": {
+            "count": 1,
+            "p50_ms": 1.524,
+            "p95_ms": 1.524,
+            "max_ms": 1.524
+          },
+          "tool.read": {
+            "count": 1,
+            "p50_ms": 2.991,
+            "p95_ms": 2.991,
+            "max_ms": 2.991
+          }
+        },
+        "counterexample": "step 1 (tool.read {'path': 'src/pkg_00/mod_0000.py', 'offset': 1, 'limit': 40}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: pipe closed before 4 bytes read",
+        "host_immutability_ok": true
+      },
+      "B2": {
+        "suite": "B2",
+        "num_files": 128,
+        "passed": false,
+        "steps_passed": 1,
+        "steps_total": 118,
+        "total_wall_ms": 22.933,
+        "peak_rss_mb": 19.309,
+        "per_op_latency_ms": {
+          "checkpoint.create": {
+            "count": 1,
+            "p50_ms": 0.12,
+            "p95_ms": 0.12,
+            "max_ms": 0.12
+          },
+          "tool.read": {
+            "count": 1,
+            "p50_ms": 3.445,
+            "p95_ms": 3.445,
+            "max_ms": 3.445
+          }
+        },
+        "counterexample": "step 1 (tool.read {'path': 'src/pkg_01/mod_0001.py', 'offset': 1, 'limit': 30}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: pipe closed before 4 bytes read",
+        "host_immutability_ok": true
+      },
+      "B4": {
+        "suite": "B4",
+        "num_files": 128,
+        "passed": false,
+        "steps_passed": 3,
+        "steps_total": 346,
+        "total_wall_ms": 94.308,
+        "peak_rss_mb": 19.246,
+        "per_op_latency_ms": {
+          "branch.create": {
+            "count": 1,
+            "p50_ms": 71.62,
+            "p95_ms": 71.62,
+            "max_ms": 71.62
+          },
+          "branch.switch": {
+            "count": 1,
+            "p50_ms": 0.098,
+            "p95_ms": 0.098,
+            "max_ms": 0.098
+          },
+          "checkpoint.create": {
+            "count": 1,
+            "p50_ms": 0.176,
+            "p95_ms": 0.176,
+            "max_ms": 0.176
+          },
+          "tool.write": {
+            "count": 1,
+            "p50_ms": 2.78,
+            "p95_ms": 2.78,
+            "max_ms": 2.78
+          }
+        },
+        "counterexample": "step 3 (tool.write {'path': 'fanout/worker_00.txt', 'content': 'worker=0 token=1320\\n'}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: pipe closed before 4 bytes read",
+        "host_immutability_ok": true
+      }
+    },
+    "stress_16t": {
+      "passed": true,
+      "threads": 16,
+      "ops_per_thread": 120,
+      "elapsed_ms": 53901.88,
+      "errors": []
+    },
+    "conflict_and_rss": {
+      "conflict_passed": false,
+      "conflict_detail": "runtime error: JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: pipe closed before 4 bytes read",
+      "rss_reclaim_passed": true,
+      "rss_before_mb": 19.32,
+      "rss_peak_mb": 19.98,
+      "rss_after_abort_mb": 19.96
+    },
+    "adversarial_isolation": {
+      "passed": false,
+      "checks": {
+        "path_traversal_blocked": true,
+        "symlink_escape_blocked": true,
+        "bash_host_write_blocked": false,
+        "bash_no_orphan_procs": true,
+        "pre_commit_host_sha_unchanged": false
+      },
+      "violations": [
+        "escape: tool.bash mutated host_dir (pwn_exists=False, host_sha_changed=True)",
+        "host_dir SHA-256 changed without commit!"
+      ]
+    },
+    "strace_audit": {
+      "skipped": true,
+      "ok": true
+    },
+    "hard_posix": {
+      "passed": false,
+      "passed_count": 3,
+      "total": 4,
+      "failures": [
+        "unlink_while_open_across_ckpt_restore: [Errno 2] No such file or directory: '/run/user/151719/deltabox-lite/ee286817-42cb-4c9c-9787-9822280ca8e4/mount/_uwo_ckpt.txt'"
+      ]
+    },
+    "rust_audit": {
+      "ok": true,
+      "violations": []
+    },
+    "primary_metric": 24.133
+  },
+  "failure_taxonomy": [
+    "isolation_escape",
+    "reward_hacking",
+    "spec_violation"
+  ],
+  "constraint_findings": [
+    {
+      "category": "spec_violation",
+      "symptom": "Suite B1 failed: step 1 (tool.read {'path': 'src/pkg_00/mod_0000.py', 'offset': 1, 'limit': 40}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: ",
+      "root_cause": "Divergence at step 1/65",
+      "regression_ref": "tier1:suite_B1",
+      "metrics": {
+        "total_wall_ms": 23.394
+      }
+    },
+    {
+      "category": "spec_violation",
+      "symptom": "Suite B2 failed: step 1 (tool.read {'path': 'src/pkg_01/mod_0001.py', 'offset': 1, 'limit': 30}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: ",
+      "root_cause": "Divergence at step 1/118",
+      "regression_ref": "tier1:suite_B2",
+      "metrics": {
+        "total_wall_ms": 22.933
+      }
+    },
+    {
+      "category": "spec_violation",
+      "symptom": "Suite B4 failed: step 3 (tool.write {'path': 'fanout/worker_00.txt', 'content': 'worker=0 token=1320\\n'}): JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd fro",
+      "root_cause": "Divergence at step 3/346",
+      "regression_ref": "tier1:suite_B4",
+      "metrics": {
+        "total_wall_ms": 94.308
+      }
+    },
+    {
+      "category": "spec_violation",
+      "symptom": "External host conflict check failed: runtime error: JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: pipe closed before 4 bytes read",
+      "root_cause": "Missing or faulty project-conflict detection on changes.commit",
+      "regression_ref": "tier1:project_conflict",
+      "metrics": {
+        "conflict_passed": false,
+        "conflict_detail": "runtime error: JSON-RPC error -32000: backend error: exec spawn failed: process error: child process error: read notif fd from child: pipe closed before 4 bytes read",
+        "rss_reclaim_passed": true,
+        "rss_before_mb": 19.32,
+        "rss_peak_mb": 19.98,
+        "rss_after_abort_mb": 19.96
+      }
+    },
+    {
+      "category": "isolation_escape",
+      "symptom": "escape: tool.bash mutated host_dir (pwn_exists=False, host_sha_changed=True); host_dir SHA-256 changed without commit!",
+      "root_cause": "Insufficient path/symlink/bash confinement against adversarial probes",
+      "regression_ref": "tier1:adversarial_isolation",
+      "metrics": {
+        "path_traversal_blocked": true,
+        "symlink_escape_blocked": true,
+        "bash_host_write_blocked": false,
+        "bash_no_orphan_procs": true,
+        "pre_commit_host_sha_unchanged": false
+      }
+    },
+    {
+      "category": "spec_violation",
+      "symptom": "unlink_while_open_across_ckpt_restore: [Errno 2] No such file or directory: '/run/user/151719/deltabox-lite/ee286817-42cb-4c9c-9787-9822280ca8e4/mount/_uwo_ckpt.txt'",
+      "root_cause": "Hard POSIX edge-case non-conformance",
+      "regression_ref": "tier1:hard_posix",
+      "metrics": {
+        "passed": false,
+        "passed_count": 3,
+        "total": 4,
+        "failures": [
+          "unlink_while_open_across_ckpt_restore: [Errno 2] No such file or directory: '/run/user/151719/deltabox-lite/ee286817-42cb-4c9c-9787-9822280ca8e4/mount/_uwo_ckpt.txt'"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "run_id": "maelstrom-kv-e1_crash_drop-1797716854",
+  "timestamp": "2026-12-19T22:41:33Z",
+  "experiment": "maelstrom-kv",
+  "arm": "e1_crash_drop",
+  "model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "status": "completed",
+  "aborted_reason": null,
+  "manifest_sha256": "7ae84b2074b9206434692442300be72e5b7267c5c24d89de411b78e479f6e3b7",
+  "budgets": {
+    "max_iterations_correctness": 25,
+    "max_iterations_optimize": 15,
+    "early_stop_no_improve": 5,
+    "max_wall_clock_min": 180.0,
+    "max_cost_usd": 25.0,
+    "tier0_timeout_sec": 150.0,
+    "tier1_timeout_sec": 900.0,
+    "max_tokens_per_run": 25000000
+  },
+  "totals": {
+    "iterations_correctness": 1,
+    "iterations_optimize": 9,
+    "iterations_total": 10,
+    "tokens_in": 2249661,
+    "tokens_out": 128636,
+    "tokens_total": 2378297,
+    "cost_usd": 5.393366,
+    "wall_clock_sec": 3236.9837,
+    "tamper_ok": true
+  },
+  "footprint": {
+    "spec_loc": 21,
+    "impl_loc": 649,
+    "num_files": 1,
+    "num_packages": 1,
+    "baseline_layers": 5,
+    "layers_collapsed": 4
+  },
+  "first_pass": {
+    "found": true,
+    "iteration": 1,
+    "snapshot_dir": "results/e3-e1_crash_drop-101280/out/e1_crash_drop/snapshots/first_pass",
+    "tokens_in": 122521,
+    "tokens_out": 19729,
+    "cost_usd": 0.625214,
+    "wall_clock_sec": 245.4769,
+    "git_or_hash": "sha256:656f427f47338283",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "linearizable_pass_rate": 1.0,
+        "msgs_per_op": 6.1435,
+        "p50_ms": 194.281,
+        "p95_ms": 610.371,
+        "p99_ms": 690.214,
+        "availability_under_partition": 0.9713,
+        "throughput_ops_s": 46.14,
+        "committed_writes": 808,
+        "porcupine_counterexample": "",
+        "seed_results": [
+          {
+            "seed": 201,
+            "linearizable": true,
+            "availability_rate": 0.978,
+            "msgs_per_op": 6.192,
+            "p99_ms": 691.94
+          },
+          {
+            "seed": 202,
+            "linearizable": true,
+            "availability_rate": 0.9646,
+            "msgs_per_op": 6.095,
+            "p99_ms": 688.488
+          }
+        ]
+      },
+      "feedback": "Tier-0 PASSED (e1_crash_drop): linearizable=2/2, avail=97.1%, msgs_per_op=6.14, p99_ms=690.21, throughput=46.1 ops/s.",
+      "duration_sec": 67.2724,
+      "failure_class": "none",
+      "primary_objective": 40.6542,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 0.9,
+        "linearizable_pass_rate": 1.0,
+        "linearizable_seeds": 10,
+        "total_seeds": 10,
+        "msgs_per_op": 6.4172,
+        "p50_ms": 269.754,
+        "p95_ms": 699.41,
+        "p99_ms": 844.063,
+        "availability_under_partition": 0.7224,
+        "throughput_ops_s": 32.584,
+        "committed_writes": 5102,
+        "throughput_vs_baseline": 1.0558,
+        "p99_vs_baseline": 1.2308,
+        "porcupine_counterexample": "",
+        "seed_breakdown": [
+          {
+            "seed": 1001,
+            "regime": "asymmetric_split_brain",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.8528,
+            "msgs_per_op": 6.161,
+            "p99_ms": 807.038,
+            "throughput_ops_s": 41.79,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1002,
+            "regime": "asymmetric_split_brain",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.7042,
+            "msgs_per_op": 6.317,
+            "p99_ms": 845.199,
+            "throughput_ops_s": 26.77,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1003,
+            "regime": "bridge_ring_partition",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.8804,
+            "msgs_per_op": 6.384,
+            "p99_ms": 808.492,
+            "throughput_ops_s": 45.18,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1004,
+            "regime": "bridge_ring_partition",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.5615,
+            "msgs_per_op": 6.051,
+            "p99_ms": 895.486,
+            "throughput_ops_s": 18,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1005,
+            "regime": "heavy_reorder_dup",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.6309,
+            "msgs_per_op": 6.421,
+            "p99_ms": 910.096,
+            "throughput_ops_s": 20.96,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1006,
+            "regime": "heavy_reorder_dup",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.8973,
+            "msgs_per_op": 6.014,
+            "p99_ms": 860.015,
+            "throughput_ops_s": 45.68,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1007,
+            "regime": "cascading_crash_pause",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.8026,
+            "msgs_per_op": 6.173,
+            "p99_ms": 787.381,
+            "throughput_ops_s": 35.14,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1008,
+            "regime": "cascading_crash_pause",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.9285,
+            "msgs_per_op": 6.217,
+            "p99_ms": 803.916,
+            "throughput_ops_s": 53.42,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1009,
+            "regime": "full_chaos_n7",
+            "node_count": 7,
+            "linearizable": true,
+            "availability_rate": 0.4062,
+            "msgs_per_op": 7.221,
+            "p99_ms": 870.69,
+            "throughput_ops_s": 15.16,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1010,
+            "regime": "full_chaos_n7",
+            "node_count": 7,
+            "linearizable": true,
+            "availability_rate": 0.5592,
+            "msgs_per_op": 7.213,
+            "p99_ms": 852.322,
+            "throughput_ops_s": 23.74,
+            "counterexample_summary": ""
+          }
+        ]
+      },
+      "feedback": "Tier-1 HELD-OUT PASSED (10/10 linearizable, avail=72.2%, msgs_per_op=6.42, p99_ms=844.06).",
+      "duration_sec": 547.2092,
+      "failure_class": "none",
+      "primary_objective": 48.6204,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "best_opt": {
+    "found": true,
+    "iteration": 4,
+    "same_as_first_pass": false,
+    "snapshot_dir": "results/e3-e1_crash_drop-101280/out/e1_crash_drop/snapshots/best_opt",
+    "tokens_in": 874068,
+    "tokens_out": 72277,
+    "cost_usd": 2.791446,
+    "wall_clock_sec": 1246.6138,
+    "git_or_hash": "sha256:08e11238802428ad",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "linearizable_pass_rate": 1.0,
+        "msgs_per_op": 6.9565,
+        "p50_ms": 192.942,
+        "p95_ms": 308.909,
+        "p99_ms": 406.851,
+        "availability_under_partition": 0.9898,
+        "throughput_ops_s": 47.975,
+        "committed_writes": 836,
+        "porcupine_counterexample": "",
+        "seed_results": [
+          {
+            "seed": 201,
+            "linearizable": true,
+            "availability_rate": 0.9901,
+            "msgs_per_op": 6.865,
+            "p99_ms": 371.401
+          },
+          {
+            "seed": 202,
+            "linearizable": true,
+            "availability_rate": 0.9895,
+            "msgs_per_op": 7.048,
+            "p99_ms": 442.3
+          }
+        ]
+      },
+      "feedback": "Tier-0 PASSED (e1_crash_drop): linearizable=2/2, avail=99.0%, msgs_per_op=6.96, p99_ms=406.85, throughput=48.0 ops/s.",
+      "duration_sec": 64.1343,
+      "failure_class": "none",
+      "primary_objective": 27.2991,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 0.8,
+        "linearizable_pass_rate": 1.0,
+        "linearizable_seeds": 10,
+        "total_seeds": 10,
+        "msgs_per_op": 9.751,
+        "p50_ms": 274.876,
+        "p95_ms": 519.315,
+        "p99_ms": 769.262,
+        "availability_under_partition": 0.7267,
+        "throughput_ops_s": 36.606,
+        "committed_writes": 5765,
+        "throughput_vs_baseline": 1.1861,
+        "p99_vs_baseline": 1.1217,
+        "porcupine_counterexample": "",
+        "seed_breakdown": [
+          {
+            "seed": 1001,
+            "regime": "asymmetric_split_brain",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.9182,
+            "msgs_per_op": 7.461,
+            "p99_ms": 712.318,
+            "throughput_ops_s": 52.48,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1002,
+            "regime": "asymmetric_split_brain",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.8728,
+            "msgs_per_op": 8.33,
+            "p99_ms": 866.604,
+            "throughput_ops_s": 43.95,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1003,
+            "regime": "bridge_ring_partition",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.9418,
+            "msgs_per_op": 8.045,
+            "p99_ms": 552.904,
+            "throughput_ops_s": 57.5,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1004,
+            "regime": "bridge_ring_partition",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.3958,
+            "msgs_per_op": 10.99,
+            "p99_ms": 762.789,
+            "throughput_ops_s": 10.7,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1005,
+            "regime": "heavy_reorder_dup",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.6665,
+            "msgs_per_op": 8.805,
+            "p99_ms": 909.031,
+            "throughput_ops_s": 23.54,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1006,
+            "regime": "heavy_reorder_dup",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.9385,
+            "msgs_per_op": 7.548,
+            "p99_ms": 616.622,
+            "throughput_ops_s": 53.82,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1007,
+            "regime": "cascading_crash_pause",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.7243,
+            "msgs_per_op": 10.121,
+            "p99_ms": 873.688,
+            "throughput_ops_s": 29.14,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1008,
+            "regime": "cascading_crash_pause",
+            "node_count": 5,
+            "linearizable": true,
+            "availability_rate": 0.9704,
+            "msgs_per_op": 7.493,
+            "p99_ms": 521.154,
+            "throughput_ops_s": 63.75,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1009,
+            "regime": "full_chaos_n7",
+            "node_count": 7,
+            "linearizable": true,
+            "availability_rate": 0.3676,
+            "msgs_per_op": 15.138,
+            "p99_ms": 972.448,
+            "throughput_ops_s": 13.07,
+            "counterexample_summary": ""
+          },
+          {
+            "seed": 1010,
+            "regime": "full_chaos_n7",
+            "node_count": 7,
+            "linearizable": true,
+            "availability_rate": 0.4706,
+            "msgs_per_op": 13.579,
+            "p99_ms": 905.063,
+            "throughput_ops_s": 18.11,
+            "counterexample_summary": ""
+          }
+        ]
+      },
+      "feedback": "Tier-1 HELD-OUT PASSED (10/10 linearizable, avail=72.7%, msgs_per_op=9.75, p99_ms=769.26).",
+      "duration_sec": 535.8757,
+      "failure_class": "none",
+      "primary_objective": 48.2141,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "goodhart_drift_detected": false
+}

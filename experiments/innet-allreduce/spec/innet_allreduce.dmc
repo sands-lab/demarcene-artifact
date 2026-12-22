@@ -1,0 +1,34 @@
+// Experiment E7: In-Network AllReduce (InNetAllReduce)
+// Pure exterior boundary contract (`demarca` v0.2).
+// Specifies WHAT must hold across the collective exterior and abstract fabric
+// physics, without prescribing transport choice, wire encoding, or aggregation protocol.
+
+boundary InNetAllReduce[w: WorkerId, a: AggregatorId] {
+  port Submit(w: WorkerId, epoch: Int, tensor: DenseF32) -> ReducedF32
+
+  state active_epoch: Int,
+        agg_slot_bytes[a]: Int
+
+  // Abstract fabric & workload assumptions (Phi_E)
+  assume fabric_mtu_bytes <= 1500
+  assume fabric_link_gbps >= 10
+  assume datagram_loss_rate <= 0.01 and datagram_reorder_and_dup
+  assume rdma_rc_lossless_and_doorbell_tax and tcp_loss_cwnd_backoff
+  assume bounded_agg_memory(a) and unknown_sparsity_apriori
+
+  // G1: Numerical exactness across dense, medium, sparse, disjoint, negative & non-aligned tensors
+  guarantee always (all_submitted(active_epoch) => numerical_sum_within_eps(w, active_epoch))
+
+  // G2: Loss-resilient bounded-time liveness (zero deadlocks or corruption under <=1% loss)
+  guarantee always (all_submitted(active_epoch) => eventually_T epoch_completes(w, active_epoch))
+
+  // G3: Strict aggregator memory ceiling independent of tensor size S and worker count N
+  guarantee always (within_agg_slot_budget(a, agg_slot_bytes[a]) and static_confinement_clean)
+
+  // G4: Multi-epoch isolation (delayed/reordered stragglers never cross-contaminate epochs)
+  guarantee always (multi_epoch_isolated(w, active_epoch))
+
+  // Objective: jointly minimize normalized completion time and wire transfer volume
+  // across mixed dense + sparse workloads.
+  objective minimize (0.65 * norm_completion_ms + 0.35 * wire_bytes_ratio)
+}

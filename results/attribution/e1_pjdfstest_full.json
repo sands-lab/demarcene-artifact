@@ -1,0 +1,419 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-20T22:02:35.272872+00:00",
+  "host": "cluster-node",
+  "uid": 151719,
+  "sudo_root": true,
+  "workers": 4,
+  "timeout_sec": 90,
+  "tmpfs_differential": {
+    "i_meta": {
+      "tmpfs_passed_assertions": 8770,
+      "matched_pass": 8770,
+      "divergent_count": 0,
+      "match_rate_pct": 100.0,
+      "divergences_by_file": [],
+      "sample_divergences": []
+    },
+    "i_io": {
+      "tmpfs_passed_assertions": 8770,
+      "matched_pass": 8770,
+      "divergent_count": 0,
+      "match_rate_pct": 100.0,
+      "divergences_by_file": [],
+      "sample_divergences": []
+    }
+  },
+  "systems": {
+    "tmpfs": {
+      "files_total": 238,
+      "files_timed_out": 0,
+      "assertions_total": 8798,
+      "assertions_passed": 8770,
+      "assertions_failed": 28,
+      "assertions_skipped": 0,
+      "pass_rate_pct": 99.68,
+      "categories": {
+        "chflags": {
+          "files": 14,
+          "timeouts": 0,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chmod": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 327,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chown": {
+          "files": 11,
+          "timeouts": 0,
+          "passed": 1470,
+          "failed": 27,
+          "skipped": 0
+        },
+        "ftruncate": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 89,
+          "failed": 0,
+          "skipped": 0
+        },
+        "granular": {
+          "files": 7,
+          "timeouts": 0,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "link": {
+          "files": 18,
+          "timeouts": 0,
+          "passed": 359,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mkdir": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 118,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mkfifo": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 120,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mknod": {
+          "files": 12,
+          "timeouts": 0,
+          "passed": 186,
+          "failed": 0,
+          "skipped": 0
+        },
+        "open": {
+          "files": 27,
+          "timeouts": 0,
+          "passed": 337,
+          "failed": 0,
+          "skipped": 0
+        },
+        "posix_fallocate": {
+          "files": 1,
+          "timeouts": 0,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rename": {
+          "files": 25,
+          "timeouts": 0,
+          "passed": 4857,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rmdir": {
+          "files": 16,
+          "timeouts": 0,
+          "passed": 145,
+          "failed": 0,
+          "skipped": 0
+        },
+        "symlink": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 95,
+          "failed": 0,
+          "skipped": 0
+        },
+        "truncate": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 84,
+          "failed": 0,
+          "skipped": 0
+        },
+        "unlink": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 439,
+          "failed": 1,
+          "skipped": 0
+        },
+        "utimensat": {
+          "files": 10,
+          "timeouts": 0,
+          "passed": 122,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "i_meta": {
+      "files_total": 238,
+      "files_timed_out": 0,
+      "assertions_total": 8798,
+      "assertions_passed": 8770,
+      "assertions_failed": 28,
+      "assertions_skipped": 0,
+      "pass_rate_pct": 99.68,
+      "categories": {
+        "chflags": {
+          "files": 14,
+          "timeouts": 0,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chmod": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 327,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chown": {
+          "files": 11,
+          "timeouts": 0,
+          "passed": 1470,
+          "failed": 27,
+          "skipped": 0
+        },
+        "ftruncate": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 89,
+          "failed": 0,
+          "skipped": 0
+        },
+        "granular": {
+          "files": 7,
+          "timeouts": 0,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "link": {
+          "files": 18,
+          "timeouts": 0,
+          "passed": 359,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mkdir": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 118,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mkfifo": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 120,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mknod": {
+          "files": 12,
+          "timeouts": 0,
+          "passed": 186,
+          "failed": 0,
+          "skipped": 0
+        },
+        "open": {
+          "files": 27,
+          "timeouts": 0,
+          "passed": 337,
+          "failed": 0,
+          "skipped": 0
+        },
+        "posix_fallocate": {
+          "files": 1,
+          "timeouts": 0,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rename": {
+          "files": 25,
+          "timeouts": 0,
+          "passed": 4857,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rmdir": {
+          "files": 16,
+          "timeouts": 0,
+          "passed": 145,
+          "failed": 0,
+          "skipped": 0
+        },
+        "symlink": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 95,
+          "failed": 0,
+          "skipped": 0
+        },
+        "truncate": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 84,
+          "failed": 0,
+          "skipped": 0
+        },
+        "unlink": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 439,
+          "failed": 1,
+          "skipped": 0
+        },
+        "utimensat": {
+          "files": 10,
+          "timeouts": 0,
+          "passed": 122,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "i_io": {
+      "files_total": 238,
+      "files_timed_out": 0,
+      "assertions_total": 8798,
+      "assertions_passed": 8770,
+      "assertions_failed": 28,
+      "assertions_skipped": 0,
+      "pass_rate_pct": 99.68,
+      "categories": {
+        "chflags": {
+          "files": 14,
+          "timeouts": 0,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chmod": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 327,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chown": {
+          "files": 11,
+          "timeouts": 0,
+          "passed": 1470,
+          "failed": 27,
+          "skipped": 0
+        },
+        "ftruncate": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 89,
+          "failed": 0,
+          "skipped": 0
+        },
+        "granular": {
+          "files": 7,
+          "timeouts": 0,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "link": {
+          "files": 18,
+          "timeouts": 0,
+          "passed": 359,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mkdir": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 118,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mkfifo": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 120,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mknod": {
+          "files": 12,
+          "timeouts": 0,
+          "passed": 186,
+          "failed": 0,
+          "skipped": 0
+        },
+        "open": {
+          "files": 27,
+          "timeouts": 0,
+          "passed": 337,
+          "failed": 0,
+          "skipped": 0
+        },
+        "posix_fallocate": {
+          "files": 1,
+          "timeouts": 0,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rename": {
+          "files": 25,
+          "timeouts": 0,
+          "passed": 4857,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rmdir": {
+          "files": 16,
+          "timeouts": 0,
+          "passed": 145,
+          "failed": 0,
+          "skipped": 0
+        },
+        "symlink": {
+          "files": 13,
+          "timeouts": 0,
+          "passed": 95,
+          "failed": 0,
+          "skipped": 0
+        },
+        "truncate": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 84,
+          "failed": 0,
+          "skipped": 0
+        },
+        "unlink": {
+          "files": 15,
+          "timeouts": 0,
+          "passed": 439,
+          "failed": 1,
+          "skipped": 0
+        },
+        "utimensat": {
+          "files": 10,
+          "timeouts": 0,
+          "passed": 122,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    }
+  }
+}

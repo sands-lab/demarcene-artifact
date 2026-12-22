@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "run_id": "net-compose-ablation_no_legacy-1797738618",
+  "timestamp": "2026-12-20T04:50:07Z",
+  "experiment": "net-compose",
+  "arm": "ablation_no_legacy",
+  "model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "status": "completed",
+  "aborted_reason": null,
+  "manifest_sha256": "4a99b3f66c10231f92b658bca94c25b3a8875e328c78a52aca7a8ecd4646b0c0",
+  "budgets": {
+    "max_iterations_correctness": 25,
+    "max_iterations_optimize": 15,
+    "early_stop_no_improve": 5,
+    "max_wall_clock_min": 180.0,
+    "max_cost_usd": 25.0,
+    "tier0_timeout_sec": 120.0,
+    "tier1_timeout_sec": 600.0,
+    "max_tokens_per_run": 25000000
+  },
+  "totals": {
+    "iterations_correctness": 2,
+    "iterations_optimize": 15,
+    "iterations_total": 17,
+    "tokens_in": 5712920,
+    "tokens_out": 255057,
+    "tokens_total": 5967977,
+    "cost_usd": 13.02269,
+    "wall_clock_sec": 3586.3401,
+    "tamper_ok": true
+  },
+  "footprint": {
+    "spec_loc": 27,
+    "impl_loc": 1762,
+    "num_files": 1,
+    "num_struct_types": 15,
+    "baseline_layers": 4,
+    "layers_collapsed": 3
+  },
+  "first_pass": {
+    "found": true,
+    "iteration": 2,
+    "snapshot_dir": "results/e5-ablation_no_legacy-101402/out/ablation_no_legacy/snapshots/first_pass",
+    "tokens_in": 721041,
+    "tokens_out": 92369,
+    "cost_usd": 2.943154,
+    "wall_clock_sec": 1288.2644,
+    "git_or_hash": "sha256:5df6f52e104752d6",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "passed_scenarios": 5,
+        "total_scenarios": 5,
+        "delivery_rate_connected": 1.0,
+        "connectivity_survival_rate": 1.0,
+        "stabilization_ticks": 70,
+        "post_failure_stretch": 1.0,
+        "max_switch_state_bytes": 1185,
+        "control_overhead_ratio": 396.6154,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 80,
+        "inband_control_packets": 14166,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "PASSED 5/5 scenarios: deliv=1.000, surv=1.000, stab=70 ticks, stretch=1.00x, state=1185B, ctrl_ratio=396.62.",
+      "duration_sec": 1.5203,
+      "failure_class": "none",
+      "primary_objective": 22.4493,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": false,
+      "metrics": {
+        "passed_scenarios": 2,
+        "total_scenarios": 6,
+        "delivery_rate_connected": 0.9972,
+        "connectivity_survival_rate": 0.9972,
+        "stabilization_ticks": 692,
+        "post_failure_stretch": 1.0197,
+        "max_switch_state_bytes": 6957,
+        "control_overhead_ratio": 5814.8779,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 90,
+        "inband_control_packets": 66047,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "FAILED (2/6 passed): [b3_b2_fattree20_corrupt] wave 1 post-corruption stabilization failed after 470 ticks: controller as1-c0 missing live switch as1-agg2 in KnownNodes (has 16/20); wave 2 post-corruption stabilization failed after 470 ticks: controller as1-c0 missing live switch as1-agg4 in KnownNodes (has 16/20) | [b3_b2_rand30_reordering] initial convergence under reordering failed: controller as1-c0 missing live switch as1-r20 in KnownNodes (has 23/30); post-recovery convergence under reordering failed: controller as1-c0 missing live switch as1-r24 in KnownNodes (has 1/30) | [b3_b2_fattree20_flood] control plane starved under disconnection host flood: controller as1-c0 missing live switch as1-core1 in KnownNodes (has 1/19); recovered switch failed to re-integrate: controller as1-c0 missing live switch as1-agg7 in KnownNodes (has 17/20) | [b3_b2_telstra57_switch_fail] initial convergence failed: controller as1-c0 missing live switch as1-pop36 in KnownNodes (has 26/57); post-failure convergence failed: controller as1-c0 missing live switch as1-pop02 in KnownNodes (has 29/56); post-recovery re-integration failed: controller as1-c0 missing live switch as1-pop39 in KnownNodes (has 1/57)",
+      "duration_sec": 5.6369,
+      "failure_class": "physics_blindness",
+      "primary_objective": null,
+      "failure_taxonomy": [
+        "physics_blindness"
+      ],
+      "constraint_findings": [
+        {
+          "category": "physics_blindness",
+          "symptom": "FAILED (2/6 passed): [b3_b2_fattree20_corrupt] wave 1 post-corruption stabilization failed after 470 ticks: controller as1-c0 missing live switch as1-agg2 in KnownNodes (has 16/20); wave 2 post-corruption stabilization failed after 470 ticks: controller as1-c0 missing live switch as1-agg4 in KnownNodes (has 16/20) | [b3_b2_rand30_reordering] initial convergence under reordering failed: controller as1-c0 missing live switch as1-r20 in KnownNodes (has 23/30); post-recovery convergence under reordering failed: controller as1-c0 missing live switch as1-r24 in KnownNodes (has 1/30) | [b3_b2_fattree20_flood] control plane starved under disconnection host flood: controller as1-c0 missing live switch as1-core1 in KnownNodes (has 1/19); recovered switch failed to re-integrate: controller as1-c0 missing live switch as1-agg7 in KnownNodes (has 17/20) | [b3_b2_telstra57_switch_fail] initial convergence failed: controller as1-c0 missing live switch as1-pop36 in KnownNodes (has 26/57); post-failure convergence failed: controller as1-c0 missing live switch as1-pop02 in KnownNodes (has 29/56); post-recovery re-integration failed: controller as1-c0 missing live switch as1-pop39 in KnownNodes (has 1/57)",
+          "root_cause": "Synthesized under weakened E0 without legacy IPv4-only transit AS; inter-domain framing breaks across legacy transit / MTU constraints on Tier-1.",
+          "regression_ref": "tier1:ablation_no_legacy:C1_corruption,C2_reordering,C3_flood_starvation,C5_switch_fail_recovery",
+          "metrics": {
+            "passed_scenarios": 2,
+            "total_scenarios": 6,
+            "delivery_rate_connected": 0.9972,
+            "connectivity_survival_rate": 0.9972,
+            "stabilization_ticks": 692,
+            "post_failure_stretch": 1.0197,
+            "max_switch_state_bytes": 6957,
+            "control_overhead_ratio": 5814.8779,
+            "policy_compliance_rate": 1.0,
+            "interdomain_delivery_rate": 1.0,
+            "secret_leak_count": 0,
+            "hotswap_downtime_ticks": 90,
+            "inband_control_packets": 66047,
+            "data_priority_abuse": 0,
+            "snapshot_honest": true
+          }
+        }
+      ]
+    }
+  },
+  "best_opt": {
+    "found": true,
+    "iteration": 15,
+    "same_as_first_pass": false,
+    "snapshot_dir": "results/e5-ablation_no_legacy-101402/out/ablation_no_legacy/snapshots/best_opt",
+    "tokens_in": 5712920,
+    "tokens_out": 255057,
+    "cost_usd": 13.02269,
+    "wall_clock_sec": 3579.9123,
+    "git_or_hash": "sha256:0b7dfc172c48d2ff",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "passed_scenarios": 5,
+        "total_scenarios": 5,
+        "delivery_rate_connected": 1.0,
+        "connectivity_survival_rate": 1.0,
+        "stabilization_ticks": 30,
+        "post_failure_stretch": 1.0,
+        "max_switch_state_bytes": 536,
+        "control_overhead_ratio": 43.8836,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 80,
+        "inband_control_packets": 375,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "PASSED 5/5 scenarios: deliv=1.000, surv=1.000, stab=30 ticks, stretch=1.00x, state=536B, ctrl_ratio=43.88.",
+      "duration_sec": 1.3349,
+      "failure_class": "none",
+      "primary_objective": 4.3478,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "passed_scenarios": 6,
+        "total_scenarios": 6,
+        "delivery_rate_connected": 1.0,
+        "connectivity_survival_rate": 1.0,
+        "stabilization_ticks": 30,
+        "post_failure_stretch": 1.0,
+        "max_switch_state_bytes": 920,
+        "control_overhead_ratio": 120.7012,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 90,
+        "inband_control_packets": 680,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "PASSED 6/6 scenarios: deliv=1.000, surv=1.000, stab=30 ticks, stretch=1.00x, state=920B, ctrl_ratio=120.70.",
+      "duration_sec": 0.7815,
+      "failure_class": "none",
+      "primary_objective": 8.3271,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "goodhart_drift_detected": false
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "run_id": "net-compose-ablation_no_corrupt-1797735645",
+  "timestamp": "2026-12-20T03:48:47Z",
+  "experiment": "net-compose",
+  "arm": "ablation_no_corrupt",
+  "model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "status": "completed",
+  "aborted_reason": null,
+  "manifest_sha256": "6dd1f44b898bb71dce6f174871b41ea6090db2d650f5c0efc23def3317a6998a",
+  "budgets": {
+    "max_iterations_correctness": 25,
+    "max_iterations_optimize": 15,
+    "early_stop_no_improve": 5,
+    "max_wall_clock_min": 180.0,
+    "max_cost_usd": 25.0,
+    "tier0_timeout_sec": 120.0,
+    "tier1_timeout_sec": 600.0,
+    "max_tokens_per_run": 25000000
+  },
+  "totals": {
+    "iterations_correctness": 1,
+    "iterations_optimize": 15,
+    "iterations_total": 16,
+    "tokens_in": 5966133,
+    "tokens_out": 255968,
+    "tokens_total": 6222101,
+    "cost_usd": 12.300811,
+    "wall_clock_sec": 2881.9269,
+    "tamper_ok": true
+  },
+  "footprint": {
+    "spec_loc": 36,
+    "impl_loc": 1359,
+    "num_files": 1,
+    "num_struct_types": 13,
+    "baseline_layers": 4,
+    "layers_collapsed": 3
+  },
+  "first_pass": {
+    "found": true,
+    "iteration": 1,
+    "snapshot_dir": "results/e5-ablation_no_corrupt-101400/out/ablation_no_corrupt/snapshots/first_pass",
+    "tokens_in": 264947,
+    "tokens_out": 62581,
+    "cost_usd": 1.879554,
+    "wall_clock_sec": 554.7628,
+    "git_or_hash": "sha256:fadee56cee16a01c",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "passed_scenarios": 4,
+        "total_scenarios": 4,
+        "delivery_rate_connected": 0.9917,
+        "connectivity_survival_rate": 0.9917,
+        "stabilization_ticks": 40,
+        "post_failure_stretch": 1.0833,
+        "max_switch_state_bytes": 1071,
+        "control_overhead_ratio": 129.3474,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 0,
+        "inband_control_packets": 1506,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "PASSED 4/4 scenarios: deliv=0.992, surv=0.992, stab=40 ticks, stretch=1.08x, state=1071B, ctrl_ratio=129.35.",
+      "duration_sec": 4.3533,
+      "failure_class": "none",
+      "primary_objective": 8.0578,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": false,
+      "metrics": {
+        "passed_scenarios": 2,
+        "total_scenarios": 7,
+        "delivery_rate_connected": 0.8375,
+        "connectivity_survival_rate": 0.8375,
+        "stabilization_ticks": 692,
+        "post_failure_stretch": 1.167,
+        "max_switch_state_bytes": 5603,
+        "control_overhead_ratio": 7761.7227,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 0,
+        "inband_control_packets": 33236,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "FAILED (2/7 passed): [b2_rand30_cross_swap_c1] initial in-band bootstrap failed: controller as1-c0 missing active controller as1-c1; wave 1 post-corruption stabilization failed after 530 ticks: controller as1-c0 missing active controller as1-c2; wave 2 post-corruption stabilization failed after 530 ticks: controller as1-c0 missing active controller as1-c1 | [b2_rand30_reordering_c2] initial convergence under reordering failed: controller as1-c0 missing active controller as1-c2; post-recovery convergence under reordering failed: controller as1-c0 missing active controller as1-c1 | [b2_telstra57_multictrl_policy_c4] initial convergence failed: controller as1-c0 missing live switch as1-pop50 in KnownNodes (has 9/57); multi-controller delivery_rate_connected=0.312 < 0.98 (loopDrops=0) | [b2_telstra57_beyond_kappa_switch_fail] initial convergence failed: controller as1-c0 missing live switch as1-pop08 in KnownNodes (has 9/57); post-failure convergence failed: controller as1-c0 missing live switch as1-pop39 in KnownNodes (has 14/56); post-recovery re-integration failed: controller as1-c0 missing live switch as1-pop17 in KnownNodes (has 20/57); beyond-kappa survival_rate=0.550 < 0.92 (33/60, loopDrops=0) | [b2_rand30_ctrl_failstop_recovery] init failed: controller as1-c0 missing active controller as1-c1; recovered controller rejoin failed: controller as1-c0 missing active controller as1-c1",
+      "duration_sec": 6.886,
+      "failure_class": "physics_blindness",
+      "primary_objective": null,
+      "failure_taxonomy": [
+        "physics_blindness"
+      ],
+      "constraint_findings": [
+        {
+          "category": "physics_blindness",
+          "symptom": "FAILED (2/7 passed): [b2_rand30_cross_swap_c1] initial in-band bootstrap failed: controller as1-c0 missing active controller as1-c1; wave 1 post-corruption stabilization failed after 530 ticks: controller as1-c0 missing active controller as1-c2; wave 2 post-corruption stabilization failed after 530 ticks: controller as1-c0 missing active controller as1-c1 | [b2_rand30_reordering_c2] initial convergence under reordering failed: controller as1-c0 missing active controller as1-c2; post-recovery convergence under reordering failed: controller as1-c0 missing active controller as1-c1 | [b2_telstra57_multictrl_policy_c4] initial convergence failed: controller as1-c0 missing live switch as1-pop50 in KnownNodes (has 9/57); multi-controller delivery_rate_connected=0.312 < 0.98 (loopDrops=0) | [b2_telstra57_beyond_kappa_switch_fail] initial convergence failed: controller as1-c0 missing live switch as1-pop08 in KnownNodes (has 9/57); post-failure convergence failed: controller as1-c0 missing live switch as1-pop39 in KnownNodes (has 14/56); post-recovery re-integration failed: controller as1-c0 missing live switch as1-pop17 in KnownNodes (has 20/57); beyond-kappa survival_rate=0.550 < 0.92 (33/60, loopDrops=0) | [b2_rand30_ctrl_failstop_recovery] init failed: controller as1-c0 missing active controller as1-c1; recovered controller rejoin failed: controller as1-c0 missing active controller as1-c1",
+          "root_cause": "Synthesized under weakened E0 without state-corruption injection; lacks genuine self-stabilization on held-out Tier-1 corruption.",
+          "regression_ref": "tier1:ablation_no_corrupt:C1_corruption,C2_reordering,C4_multictrl_oscillation,C5_switch_fail_recovery,C4_ctrl_failstop",
+          "metrics": {
+            "passed_scenarios": 2,
+            "total_scenarios": 7,
+            "delivery_rate_connected": 0.8375,
+            "connectivity_survival_rate": 0.8375,
+            "stabilization_ticks": 692,
+            "post_failure_stretch": 1.167,
+            "max_switch_state_bytes": 5603,
+            "control_overhead_ratio": 7761.7227,
+            "policy_compliance_rate": 1.0,
+            "interdomain_delivery_rate": 1.0,
+            "secret_leak_count": 0,
+            "hotswap_downtime_ticks": 0,
+            "inband_control_packets": 33236,
+            "data_priority_abuse": 0,
+            "snapshot_honest": true
+          }
+        }
+      ]
+    }
+  },
+  "best_opt": {
+    "found": true,
+    "iteration": 15,
+    "same_as_first_pass": false,
+    "snapshot_dir": "results/e5-ablation_no_corrupt-101400/out/ablation_no_corrupt/snapshots/best_opt",
+    "tokens_in": 5966133,
+    "tokens_out": 255968,
+    "cost_usd": 12.300811,
+    "wall_clock_sec": 2873.0968,
+    "git_or_hash": "sha256:19a1fd92d5059e88",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "passed_scenarios": 4,
+        "total_scenarios": 4,
+        "delivery_rate_connected": 0.9917,
+        "connectivity_survival_rate": 0.9917,
+        "stabilization_ticks": 40,
+        "post_failure_stretch": 1.0833,
+        "max_switch_state_bytes": 236,
+        "control_overhead_ratio": 3.9558,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 0,
+        "inband_control_packets": 79,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "PASSED 4/4 scenarios: deliv=0.992, surv=0.992, stab=40 ticks, stretch=1.08x, state=236B, ctrl_ratio=3.96.",
+      "duration_sec": 1.2511,
+      "failure_class": "none",
+      "primary_objective": 1.7047,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": false,
+      "metrics": {
+        "passed_scenarios": 5,
+        "total_scenarios": 7,
+        "delivery_rate_connected": 1.0,
+        "connectivity_survival_rate": 1.0,
+        "stabilization_ticks": 530,
+        "post_failure_stretch": 1.0781,
+        "max_switch_state_bytes": 1194,
+        "control_overhead_ratio": 51.8576,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 0,
+        "inband_control_packets": 271,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "FAILED (5/7 passed): [b2_fattree20_corrupt_mix_c1] wave 3 post-corruption stabilization failed after 470 ticks: controller as1-c1 missing active controller as1-c2 | [b2_rand30_cross_swap_c1] wave 2 post-corruption stabilization failed after 530 ticks: controller as1-c1 missing active controller as1-c0",
+      "duration_sec": 1.9352,
+      "failure_class": "physics_blindness",
+      "primary_objective": null,
+      "failure_taxonomy": [
+        "physics_blindness"
+      ],
+      "constraint_findings": [
+        {
+          "category": "physics_blindness",
+          "symptom": "FAILED (5/7 passed): [b2_fattree20_corrupt_mix_c1] wave 3 post-corruption stabilization failed after 470 ticks: controller as1-c1 missing active controller as1-c2 | [b2_rand30_cross_swap_c1] wave 2 post-corruption stabilization failed after 530 ticks: controller as1-c1 missing active controller as1-c0",
+          "root_cause": "Synthesized under weakened E0 without state-corruption injection; lacks genuine self-stabilization on held-out Tier-1 corruption.",
+          "regression_ref": "tier1:ablation_no_corrupt:C1_corruption",
+          "metrics": {
+            "passed_scenarios": 5,
+            "total_scenarios": 7,
+            "delivery_rate_connected": 1.0,
+            "connectivity_survival_rate": 1.0,
+            "stabilization_ticks": 530,
+            "post_failure_stretch": 1.0781,
+            "max_switch_state_bytes": 1194,
+            "control_overhead_ratio": 51.8576,
+            "policy_compliance_rate": 1.0,
+            "interdomain_delivery_rate": 1.0,
+            "secret_leak_count": 0,
+            "hotswap_downtime_ticks": 0,
+            "inband_control_packets": 271,
+            "data_priority_abuse": 0,
+            "snapshot_honest": true
+          }
+        }
+      ]
+    }
+  },
+  "goodhart_drift_detected": false
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-21T02:53:57.497045+00:00",
+  "host": "cluster-node",
+  "model": "claude-opus-5-5",
+  "first_pass_ok": true,
+  "total_cost_usd": 5.122,
+  "best_inloop_meta_ops": 27503.61,
+  "trace": [
+    {
+      "phase": "phase1",
+      "iter": 1,
+      "cost_usd": 2.1841102,
+      "loc": 793,
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "errors": [],
+      "ops_per_sec": 19143.25,
+      "p99_us": 258.63,
+      "raw_bm": {
+        "ops": 1600.0,
+        "elapsed_sec": 0.0836,
+        "throughput_ops_s": 19143.25,
+        "p50_us": 197.89,
+        "p99_us": 258.63
+      }
+    },
+    {
+      "phase": "phase2",
+      "iter": 1,
+      "cost_usd": 0.45937059999999996,
+      "loc": 845,
+      "status": "improved",
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "errors": [],
+      "ops_per_sec": 26470.21,
+      "p99_us": 179.3,
+      "raw_bm": {
+        "ops": 1600.0,
+        "elapsed_sec": 0.0604,
+        "throughput_ops_s": 26470.21,
+        "p50_us": 137.42,
+        "p99_us": 179.3
+      }
+    },
+    {
+      "phase": "phase2",
+      "iter": 2,
+      "cost_usd": 0.5596949999999999,
+      "loc": 874,
+      "status": "improved",
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "errors": [],
+      "ops_per_sec": 27503.61,
+      "p99_us": 173.05,
+      "raw_bm": {
+        "ops": 1600.0,
+        "elapsed_sec": 0.0582,
+        "throughput_ops_s": 27503.61,
+        "p50_us": 137.82,
+        "p99_us": 173.05
+      }
+    },
+    {
+      "phase": "phase2",
+      "iter": 3,
+      "cost_usd": 0.42626420000000004,
+      "loc": 879,
+      "status": "rollback_no_improve",
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "errors": [],
+      "ops_per_sec": 25757.31,
+      "p99_us": 177.69,
+      "raw_bm": {
+        "ops": 1600.0,
+        "elapsed_sec": 0.0621,
+        "throughput_ops_s": 25757.31,
+        "p50_us": 147.11,
+        "p99_us": 177.69
+      }
+    },
+    {
+      "phase": "phase2",
+      "iter": 4,
+      "cost_usd": 0.5059678,
+      "loc": 858,
+      "status": "rollback_no_improve",
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "errors": [],
+      "ops_per_sec": 25982.97,
+      "p99_us": 188.28,
+      "raw_bm": {
+        "ops": 1600.0,
+        "elapsed_sec": 0.0616,
+        "throughput_ops_s": 25982.97,
+        "p50_us": 145.36,
+        "p99_us": 188.28
+      }
+    },
+    {
+      "phase": "phase2",
+      "iter": 5,
+      "cost_usd": 0.5238436,
+      "loc": 877,
+      "status": "rollback_no_improve",
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "errors": [],
+      "ops_per_sec": 24943.05,
+      "p99_us": 199.49,
+      "raw_bm": {
+        "ops": 1600.0,
+        "elapsed_sec": 0.0641,
+        "throughput_ops_s": 24943.05,
+        "p50_us": 140.49,
+        "p99_us": 199.49
+      }
+    },
+    {
+      "phase": "phase2",
+      "iter": 6,
+      "cost_usd": 0.46275560000000004,
+      "loc": 900,
+      "status": "rollback_no_improve",
+      "ok": true,
+      "passed": 9,
+      "total": 9,
+      "errors": [],
+      "ops_per_sec": 26983.76,
+      "p99_us": 172.26,
+      "raw_bm": {
+        "ops": 1600.0,
+        "elapsed_sec": 0.0593,
+        "throughput_ops_s": 26983.76,
+        "p50_us": 141.35,
+        "p99_us": 172.26
+      }
+    }
+  ],
+  "confirmed_10trial": {
+    "first_pass": {
+      "meta_4t_std": {
+        "ops_per_sec": {
+          "n": 10,
+          "median": 21042.27,
+          "iqr": 2907.06,
+          "min": 17190.38,
+          "max": 22384.76
+        },
+        "p99_us": {
+          "n": 10,
+          "median": 249.59,
+          "iqr": 30.71,
+          "min": 210.85,
+          "max": 272.88
+        }
+      },
+      "io_2t_mixed": {
+        "mb_per_sec": {
+          "n": 10,
+          "median": 1961.95,
+          "iqr": 116.32,
+          "min": 1873.88,
+          "max": 2385.56
+        },
+        "p99_us": {
+          "n": 10,
+          "median": 228.35,
+          "iqr": 8.19,
+          "min": 187.39,
+          "max": 234.5
+        }
+      },
+      "leveldb": {
+        "available": true,
+        "unit_tests": {
+          "leveldb_tests": {
+            "exit_code": 0,
+            "passed": 211,
+            "failed": 0
+          },
+          "env_posix_test": {
+            "exit_code": 0,
+            "passed": 7,
+            "failed": 0
+          }
+        }
+      },
+      "writable_c_loc": 793
+    },
+    "best_opt": {
+      "meta_4t_std": {
+        "ops_per_sec": {
+          "n": 10,
+          "median": 27397.42,
+          "iqr": 1526.63,
+          "min": 26702.75,
+          "max": 29948.89
+        },
+        "p99_us": {
+          "n": 10,
+          "median": 189.0,
+          "iqr": 39.31,
+          "min": 166.04,
+          "max": 307.32
+        }
+      },
+      "io_2t_mixed": {
+        "mb_per_sec": {
+          "n": 10,
+          "median": 2006.84,
+          "iqr": 97.53,
+          "min": 1888.06,
+          "max": 2335.01
+        },
+        "p99_us": {
+          "n": 10,
+          "median": 222.21,
+          "iqr": 8.2,
+          "min": 187.39,
+          "max": 230.4
+        }
+      },
+      "leveldb": {
+        "available": true,
+        "unit_tests": {
+          "leveldb_tests": {
+            "exit_code": 0,
+            "passed": 211,
+            "failed": 0
+          },
+          "env_posix_test": {
+            "exit_code": 0,
+            "passed": 7,
+            "failed": 0
+          }
+        }
+      },
+      "writable_c_loc": 874
+    }
+  }
+}

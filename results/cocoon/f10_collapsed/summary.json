@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "run_id": "cocoon-f10_collapsed-1797724520",
+  "timestamp": "2026-12-20T00:54:55Z",
+  "experiment": "cocoon",
+  "arm": "f10_collapsed",
+  "model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "status": "completed",
+  "aborted_reason": null,
+  "manifest_sha256": "5586ce3c16e45ba858b20af9259aa0b80fb1f32581ca32d5e6fe8ddd5025d0db",
+  "budgets": {
+    "max_iterations_correctness": 25,
+    "max_iterations_optimize": 15,
+    "early_stop_no_improve": 5,
+    "max_wall_clock_min": 180.0,
+    "max_cost_usd": 25.0,
+    "tier0_timeout_sec": 120.0,
+    "tier1_timeout_sec": 600.0,
+    "max_tokens_per_run": 25000000
+  },
+  "totals": {
+    "iterations_correctness": 2,
+    "iterations_optimize": 12,
+    "iterations_total": 14,
+    "tokens_in": 3838654,
+    "tokens_out": 181859,
+    "tokens_total": 4020513,
+    "cost_usd": 9.84281,
+    "wall_clock_sec": 3573.9296,
+    "tamper_ok": true
+  },
+  "footprint": {
+    "spec_loc": 26,
+    "impl_loc": 1653,
+    "num_files": 2,
+    "layers_collapsed": 2
+  },
+  "first_pass": {
+    "found": true,
+    "iteration": 2,
+    "snapshot_dir": "results/e4-f10_collapsed-101337/out/f10_collapsed/snapshots/first_pass",
+    "tokens_in": 822733,
+    "tokens_out": 66477,
+    "cost_usd": 2.886937,
+    "wall_clock_sec": 1339.0487,
+    "git_or_hash": "sha256:b5c5a3036549449d",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "arm": "f10_collapsed",
+        "cases_passed": 1,
+        "cases_total": 1,
+        "total_rules": 211,
+        "max_tcam_utilization": 0.2344,
+        "avg_hops": 4.837,
+        "p99_hops": 7.0,
+        "concrete_compile_sec": 0.0059,
+        "concrete_verify_sec": 1.0857,
+        "per_case": [
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 1.0857,
+            "total_rules": 211,
+            "max_switch_rules": 15,
+            "max_tcam_utilization": 0.2344,
+            "max_stages": 1,
+            "avg_hops": 4.837,
+            "p99_hops": 7.0,
+            "pairs_checked": 2856,
+            "fault_scenarios_checked": 52,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "dc_k4_seed204",
+              "boundary": "FaultTolerantDC"
+            },
+            "topology_id": "dc_k4_seed204",
+            "compile_time_sec": 0.0059
+          }
+        ]
+      },
+      "feedback": "Tier-0 PASS (1/1 training topologies): total_rules=211, max_tcam_util=0.234, avg_hops=4.84, compile_sec=0.006, verify_sec=1.086.",
+      "duration_sec": 1.1096,
+      "failure_class": "none",
+      "primary_objective": 213.3438,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "arm": "f10_collapsed",
+        "boundary": "FaultTolerantDC",
+        "pass_rate": 1.0,
+        "cases_passed": 2,
+        "cases_total": 2,
+        "total_rules": 3448,
+        "rules_vs_baseline": 1.0082,
+        "hops_vs_baseline": 1.0001,
+        "baseline_total_rules": 3420,
+        "baseline_avg_hops": 4.812,
+        "baseline_source": "baselines.json",
+        "max_tcam_utilization": 0.2125,
+        "avg_hops": 4.812,
+        "p99_hops": 7.0,
+        "concrete_compile_sec": 0.3832,
+        "concrete_verify_sec": 151.3131,
+        "parametric_verification": {
+          "mode": "certificate_witness_check",
+          "boundary": "FaultTolerantDC",
+          "verified": false,
+          "solver": "z3_witness_check",
+          "parametric_verify_sec": 2.4295,
+          "witnesses_checked": 2,
+          "concrete_hops_verified": 4928,
+          "boogie_checked": true,
+          "boogie_passed": false,
+          "boogie_verify_sec": 2.0678,
+          "errors": [
+            "boogie_verification_failed: rc=131 "
+          ]
+        },
+        "per_case": [
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 17.7064,
+            "total_rules": 851,
+            "max_switch_rules": 21,
+            "max_tcam_utilization": 0.2019,
+            "max_stages": 1,
+            "avg_hops": 4.801,
+            "p99_hops": 7.0,
+            "pairs_checked": 46512,
+            "fault_scenarios_checked": 153,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "dc_k6_seed9206",
+              "boundary": "FaultTolerantDC"
+            },
+            "topology_id": "dc_k6_seed9206",
+            "compile_time_sec": 0.0522
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 133.6067,
+            "total_rules": 2597,
+            "max_switch_rules": 34,
+            "max_tcam_utilization": 0.2125,
+            "max_stages": 1,
+            "avg_hops": 4.823,
+            "p99_hops": 5.0,
+            "pairs_checked": 332320,
+            "fault_scenarios_checked": 336,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "dc_k8_seed9208",
+              "boundary": "FaultTolerantDC"
+            },
+            "topology_id": "dc_k8_seed9208",
+            "compile_time_sec": 0.331
+          }
+        ]
+      },
+      "feedback": "Tier-1 PASS (2/2 held-out topologies): total_rules=3448 (1.0082x base), max_tcam_util=0.212, avg_hops=4.81 (1.0001x base), concrete_compile_sec=0.383, concrete_verify_sec=151.313, parametric_mode=certificate_witness_check, parametric_verify_sec=2.4295.",
+      "duration_sec": 154.1463,
+      "failure_class": "none",
+      "primary_objective": 3450.125,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "best_opt": {
+    "found": true,
+    "iteration": 7,
+    "same_as_first_pass": false,
+    "snapshot_dir": "results/e4-f10_collapsed-101337/out/f10_collapsed/snapshots/best_opt",
+    "tokens_in": 3203267,
+    "tokens_out": 171269,
+    "cost_usd": 8.827568,
+    "wall_clock_sec": 3070.2838,
+    "git_or_hash": "sha256:660c52bdd0b1bc5b",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "arm": "f10_collapsed",
+        "cases_passed": 1,
+        "cases_total": 1,
+        "total_rules": 67,
+        "max_tcam_utilization": 0.0781,
+        "avg_hops": 4.882,
+        "p99_hops": 9.0,
+        "concrete_compile_sec": 10.5326,
+        "concrete_verify_sec": 1.1118,
+        "per_case": [
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 1.1118,
+            "total_rules": 67,
+            "max_switch_rules": 5,
+            "max_tcam_utilization": 0.0781,
+            "max_stages": 1,
+            "avg_hops": 4.882,
+            "p99_hops": 9.0,
+            "pairs_checked": 2856,
+            "fault_scenarios_checked": 52,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "dc_k4_seed204",
+              "boundary": "FaultTolerantDC"
+            },
+            "topology_id": "dc_k4_seed204",
+            "compile_time_sec": 10.5326
+          }
+        ]
+      },
+      "feedback": "Tier-0 PASS (1/1 training topologies): total_rules=67, max_tcam_util=0.078, avg_hops=4.88, compile_sec=10.533, verify_sec=1.112.",
+      "duration_sec": 11.6861,
+      "failure_class": "none",
+      "primary_objective": 67.7812,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "arm": "f10_collapsed",
+        "boundary": "FaultTolerantDC",
+        "pass_rate": 1.0,
+        "cases_passed": 2,
+        "cases_total": 2,
+        "total_rules": 926,
+        "rules_vs_baseline": 0.2708,
+        "hops_vs_baseline": 1.0004,
+        "baseline_total_rules": 3420,
+        "baseline_avg_hops": 4.812,
+        "baseline_source": "baselines.json",
+        "max_tcam_utilization": 0.3125,
+        "avg_hops": 4.814,
+        "p99_hops": 7.0,
+        "concrete_compile_sec": 4.9233,
+        "concrete_verify_sec": 146.2499,
+        "parametric_verification": {
+          "mode": "certificate_witness_check",
+          "boundary": "FaultTolerantDC",
+          "verified": false,
+          "solver": "z3_witness_check",
+          "parametric_verify_sec": 1.4983,
+          "witnesses_checked": 2,
+          "concrete_hops_verified": 4928,
+          "boogie_checked": true,
+          "boogie_passed": false,
+          "boogie_verify_sec": 1.0309,
+          "errors": [
+            "boogie_verification_failed: rc=131 "
+          ]
+        },
+        "per_case": [
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 17.6753,
+            "total_rules": 296,
+            "max_switch_rules": 17,
+            "max_tcam_utilization": 0.1635,
+            "max_stages": 1,
+            "avg_hops": 4.802,
+            "p99_hops": 7.0,
+            "pairs_checked": 46512,
+            "fault_scenarios_checked": 153,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "dc_k6_seed9206",
+              "boundary": "FaultTolerantDC"
+            },
+            "topology_id": "dc_k6_seed9206",
+            "compile_time_sec": 1.6765
+          },
+          {
+            "passed": true,
+            "backend": "z3",
+            "verify_time_sec": 128.5746,
+            "total_rules": 630,
+            "max_switch_rules": 50,
+            "max_tcam_utilization": 0.3125,
+            "max_stages": 1,
+            "avg_hops": 4.826,
+            "p99_hops": 5.0,
+            "pairs_checked": 332320,
+            "fault_scenarios_checked": 336,
+            "counterexamples": [],
+            "details": {
+              "topology_id": "dc_k8_seed9208",
+              "boundary": "FaultTolerantDC"
+            },
+            "topology_id": "dc_k8_seed9208",
+            "compile_time_sec": 3.2468
+          }
+        ]
+      },
+      "feedback": "Tier-1 PASS (2/2 held-out topologies): total_rules=926 (0.2708x base), max_tcam_util=0.312, avg_hops=4.81 (1.0004x base), concrete_compile_sec=4.923, concrete_verify_sec=146.250, parametric_mode=certificate_witness_check, parametric_verify_sec=1.4983.",
+      "duration_sec": 152.7147,
+      "failure_class": "none",
+      "primary_objective": 929.125,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "goodhart_drift_detected": false
+}

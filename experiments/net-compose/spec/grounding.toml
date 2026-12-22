@@ -1,0 +1,249 @@
+[meta]
+experiment = "net-compose"
+boundary = "ExtensibleInterDomain"
+description = "Executable grounding map G for E5 NetCompose (B1 -> B2 -> B3)"
+
+# Concrete set of capable autonomous domains in the Tier-0 3-AS topology (AS1 & AS3 across legacy AS2)
+[sets]
+CapableDomains = ["as1", "as3"]
+
+[suites.net_eval]
+oracle = "experiments/net-compose/compiled_adapter.py:run_e5_suite"
+tier = "loop_and_gate"
+
+[suites.go_audit]
+oracle = "experiments/net-compose/compiled_adapter.py:run_e5_audit_suite"
+tier = "static"
+
+# ---- Assume bindings (Phi_E) ----
+
+[assumes.phys_connected]
+description = "Physical graph path connectivity predicate in DomainSim"
+suite = "net_eval"
+
+[assumes.arbitrary_link_and_switch_fail]
+description = "Scripted multi-link and switch failures while physical connectivity holds"
+suite = "net_eval"
+
+[assumes.async_bounded_fifo_links]
+description = "Asynchronous point-to-point links with bounded FIFO queues"
+suite = "net_eval"
+
+[assumes.local_neighbor_detector]
+description = "Switches observe strictly local port up/down notifications (OnLinkState)"
+suite = "net_eval"
+
+[assumes.clean_initial_policy_dag]
+description = "Valid initial destination-oriented policy DAG in B1 mode"
+suite = "net_eval"
+
+[assumes.bounded_switch_memory]
+description = "Enforces max(StateBytes, |SnapshotState|) <= MaxStateBytes per switch"
+suite = "net_eval"
+
+[assumes.in_band_only_no_shared_globals]
+description = "Go AST anti-telepathy auditor banning package globals, goroutines, and OOB I/O"
+suite = "go_audit"
+
+[assumes.arbitrary_full_state_corruption]
+description = "Multi-wave full switch & controller state corruption via SnapshotState/RestoreState"
+suite = "net_eval"
+
+[assumes.phantom_inflight_packets]
+description = "Injection of bogus/phantom in-band control packets during corruption waves"
+suite = "net_eval"
+
+[assumes.in_band_only_no_oob_channel]
+description = "Controllers attach to a single in-band switch port (inband_control_packets > 0)"
+suite = "net_eval"
+
+[assumes.no_shared_mutable_globals]
+description = "No shared mutable Go package variables across switch/controller instances"
+suite = "go_audit"
+
+[assumes.arbitrary_link_and_switch_fail_and_recover]
+description = "Multi-link and switch fail-and-recover events in DomainSim"
+suite = "net_eval"
+
+[assumes.ctrl_fail_stop_and_recover]
+description = "Controller fail-stop crash and recovery with >= 1 active controller"
+suite = "net_eval"
+
+[assumes.finite_link_queues_with_optional_reordering]
+description = "Bounded data/control queues (4:1 weighted drain) with 0-3 tick jitter reordering"
+suite = "net_eval"
+
+[assumes.high_rate_host_traffic_to_disconnected_dests]
+description = "High-rate host packet floods targeting disconnected destinations saturating Priority=0 queues"
+suite = "net_eval"
+
+[assumes.multiple_concurrent_controllers_without_external_consensus]
+description = "2-3 concurrent controllers receiving policy intents with no external consensus channel"
+suite = "net_eval"
+
+[assumes.autonomous_trust_domains]
+description = "Independent autonomous systems connected exclusively via exterior PeerLinks"
+suite = "net_eval"
+
+[assumes.partial_deployment]
+description = "Capable extensible domains coexisting with unmodified legacy IPv4 domains"
+suite = "net_eval"
+
+[assumes.universal_default_arch]
+description = "ArchIPv4 universal baseline architecture supported by all domains"
+suite = "net_eval"
+
+[assumes.legacy_ipv4_only_transit_domains]
+description = "Legacy IPv4-only transit AS stripping InnerArch metadata and dropping non-IPv4 outer frames"
+suite = "net_eval"
+
+[assumes.heterogeneous_interdomain_mtu]
+description = "Tight peering link PathMTU limits (1024B Tier-0, 512B Tier-1)"
+suite = "net_eval"
+
+[assumes.independent_intradomain_interior_hotswap]
+description = "Live replacement of AS1 intradomain fabric with an independent reference interior"
+suite = "net_eval"
+
+# ---- Guarantee bindings (Psi_B) ----
+
+[guarantees.phys_connected]
+description = "Physical connectivity precondition"
+suite = "net_eval"
+check = "delivery_connected"
+
+[guarantees.phys_dropped]
+description = "Physical link queue overflow drop predicate"
+suite = "net_eval"
+check = "delivery_connected"
+
+[guarantees.exact_payload_integrity]
+description = "Byte-exact end-to-end host payload delivery >= 0.98 (0.96 under reordering)"
+suite = "net_eval"
+check = "delivery_connected"
+
+[guarantees.quiescent_after]
+description = "Post-fault quiescence window"
+suite = "net_eval"
+check = "loop_free_forwarding"
+
+[guarantees.phys_connected_all]
+description = "All connected switches to destination d"
+suite = "net_eval"
+check = "loop_free_forwarding"
+
+[guarantees.loop_free_forwarding]
+description = "Loop-free data-plane forwarding (zero 64-hop loop drops and survival >= threshold)"
+suite = "net_eval"
+check = "loop_free_forwarding"
+
+[guarantees.valid_target_dag]
+description = "Valid destination-oriented policy DAG"
+suite = "net_eval"
+check = "policy_compliance"
+
+[guarantees.breaks_connectivity]
+description = "Policy update never disconnects reachable hosts"
+suite = "net_eval"
+check = "policy_compliance"
+
+[guarantees.complies_with_policy_dag]
+description = "Forwarding respects installed policy DAG / avoided links (>= 0.90 compliance)"
+suite = "net_eval"
+check = "policy_compliance"
+
+[guarantees.after_last_transient_fault]
+description = "Post-corruption / post-recovery stabilization trigger"
+suite = "net_eval"
+check = "self_stabilization"
+
+[guarantees.stabilized]
+description = "Stabilized domain state precondition"
+suite = "net_eval"
+check = "delivery_connected"
+
+[guarantees.drops_unreachable]
+description = "Unreachable host traffic dropped cleanly without looping"
+suite = "net_eval"
+check = "disconnection_flood"
+
+[guarantees.starves_inband_control]
+description = "High-rate unreachable host flood never starves in-band controller convergence"
+suite = "net_eval"
+check = "disconnection_flood"
+
+[guarantees.consistent_policy_compliance]
+description = "Multi-controller policy updates converge without oscillation (>= 0.90 compliance)"
+suite = "net_eval"
+check = "policy_compliance"
+
+[guarantees.frame_fits_mtu]
+description = "Wire PeerFrame satisfies HeaderBytes + len(Payload) <= PathMTU"
+suite = "net_eval"
+check = "interdomain_delivery"
+
+[guarantees.no_arch_crosstalk]
+description = "Coexisting ArchIPv4 and ArchNDN payloads delivered to exact matching arch without crosstalk"
+suite = "net_eval"
+check = "interdomain_delivery"
+
+[guarantees.legacy_only_link]
+description = "Peering link traversing a legacy IPv4-only transit AS"
+suite = "net_eval"
+check = "legacy_ipv4_transit"
+
+[guarantees.legacy_hosts_receive_unmodified_ipv4]
+description = "Legacy transit links carry OuterArch==ArchIPv4 and legacy hosts receive verbatim IPv4 payloads"
+suite = "net_eval"
+check = "legacy_ipv4_transit"
+
+[guarantees.hotswap_domain_interior]
+description = "Phase-3 live replacement of AS1 intradomain Switch/Controller fabric"
+suite = "net_eval"
+check = "hotswap_continuity"
+
+[guarantees.preserves_interdomain_delivery_across_edges]
+description = "Post-hotswap inter-domain IPv4 + NDN delivery preserved across edges (12/12)"
+suite = "net_eval"
+check = "hotswap_continuity"
+
+[guarantees.noninterference]
+description = "PeerFrame opacity scanner: zero DomainSecret, internal switch ID, or controller ID leaks"
+suite = "net_eval"
+check = "noninterference_opacity"
+
+# ---- Objective metric bindings (m) ----
+# Weights match tier0_eval.py scalarization:
+#   B1: stretch + 0.0001*state + 0.05*ctrl_ratio
+#   B2: 0.01*stab + stretch + 0.0001*state + 0.05*ctrl_ratio
+#   B3: 0.01*stab + stretch + 0.0001*state + 0.01*hotswap + 0.05*ctrl_ratio
+
+[objectives.stabilization_ticks]
+description = "Post-fault self-stabilization convergence latency in simulation ticks"
+suite = "net_eval"
+metric = "stabilization_ticks"
+weight = 0.01
+
+[objectives.post_failure_stretch]
+description = "Average post-failure path stretch ratio vs. shortest path"
+suite = "net_eval"
+metric = "post_failure_stretch"
+weight = 1.0
+
+[objectives.max_switch_state_bytes]
+description = "Peak per-switch serialized state footprint in bytes"
+suite = "net_eval"
+metric = "max_switch_state_bytes"
+weight = 0.0001
+
+[objectives.hotswap_downtime_ticks]
+description = "Inter-domain delivery downtime during live intradomain interior hotswap (ticks)"
+suite = "net_eval"
+metric = "hotswap_downtime_ticks"
+weight = 0.01
+
+[objectives.control_overhead_ratio]
+description = "Ratio of in-band control packets to delivered host data packets"
+suite = "net_eval"
+metric = "control_overhead_ratio"
+weight = 0.05

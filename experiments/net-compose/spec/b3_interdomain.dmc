@@ -1,0 +1,48 @@
+// Experiment E5 B3: Multi-Domain Extensible Edge Composition
+// Strictly typed exterior boundary contract (`boundaryc` v0.2) with indexed composition over CapableDomains.
+boundary ExtensibleInterDomain[dom: Domain, tp: EdgeTP, s: Switch, c: Ctrl, e: Link, d: Dest, h: Host, a: Arch, p: PeerLink] {
+  compose SelfStabilizingDomain[s, c, e, d] for dom in CapableDomains
+
+  port BootstrapHost(tp: EdgeTP, h: Host) -> BootstrapInfo,
+       ProbePeer(tp: EdgeTP, p: PeerLink) -> PeerProbeResult,
+       OnHostSend(tp: EdgeTP, pkt_id: Int, h: Host, a: Arch, dst_dom: Domain, dst_h: Host, payload: Bytes) -> List<EdgeAction>,
+       OnPeerPacket(tp: EdgeTP, p: PeerLink, frame: PeerFrame) -> List<EdgeAction>,
+       EdgeDeliverHost(tp: EdgeTP, h: Host, a: Arch, pkt_id: Int, payload: Bytes)
+
+  state supported_archs[dom]: Set<Arch>,
+        default_arch: Arch,
+        peer_mtu[p]: Int,
+        peer_legacy_only[p]: Bool,
+        emitted_peer_frames[dom]: List<PeerFrame>
+
+  secret internal_switches[dom]: Set<Switch>,
+         internal_ctrls[dom]: Set<Ctrl>,
+         domain_secret[dom]: Bytes
+
+  assume autonomous_trust_domains(dom) and partial_deployment
+  assume universal_default_arch(ArchIPv4) and legacy_ipv4_only_transit_domains
+  assume heterogeneous_interdomain_mtu(p)
+  assume independent_intradomain_interior_hotswap(dom)
+
+  guarantee always (
+    OnHostSend(tp1, id, h1, a, dom2, h2, payload)
+    and a in supported_archs[dom1]
+    and a in supported_archs[dom2]
+    and frame_fits_mtu(p)
+    => eventually_T_peer (EdgeDeliverHost(tp2, h2, a, id, payload) and no_arch_crosstalk(tp2, h2, a, id))
+  )
+  guarantee always (
+    legacy_only_link(p)
+    => emitted_frame.OuterArch == ArchIPv4 and legacy_hosts_receive_unmodified_ipv4
+  )
+  guarantee always (
+    hotswap_domain_interior(dom, I_old, I_new)
+    => preserves_interdomain_delivery_across_edges(dom)
+  )
+  guarantee always noninterference(domain_secret[dom], view(emitted_peer_frames))
+  guarantee always noninterference(internal_switches[dom], view(emitted_peer_frames))
+  guarantee always noninterference(internal_ctrls[dom], view(emitted_peer_frames))
+
+  // Overrides B2 objective while conjoining all B1 + B2 + B3 hard guarantees
+  objective minimize (stabilization_ticks, post_failure_stretch, max_switch_state_bytes, hotswap_downtime_ticks, control_overhead_ratio)
+}

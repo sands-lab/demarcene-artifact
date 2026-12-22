@@ -1,0 +1,273 @@
+[meta]
+experiment = "omegabox"
+boundary = "DelBox"
+description = "Executable grounding map G for E6 Step 1 (DelBox 2-way collapse: SpecFS x DeltaBox)"
+
+[suites.e6_eval]
+oracle = "experiments/omegabox/compiled_adapter.py:run_e6_suite"
+tier = "loop_and_gate"
+
+[suites.e6_rust_audit]
+oracle = "experiments/omegabox/compiled_adapter.py:run_e6_audit_suite"
+tier = "static"
+
+# ---- Assume bindings (Phi_E) ----
+
+[assumes.concurrent_vfs_threads]
+description = "Multi-threaded Linux VFS/FUSE dispatch on /dev/fuse with locked zero-cache flags"
+suite = "e6_eval"
+config = { fuse_flags = ["-f", "-o", "attr_timeout=0,entry_timeout=0,negative_timeout=0"] }
+
+[assumes.fuse_kernel_cache_coherency]
+description = "Kernel FUSE dentry/attr/page cache coherency across direct syscalls and control-plane ops"
+suite = "e6_eval"
+
+[assumes.arbitrary_mcts_tree_schedules]
+description = "Randomized MCTS checkpoint/branch/restore/diff/commit/abort DAG workloads"
+suite = "e6_eval"
+
+[assumes.bounded_ram]
+description = "Process-tree RSS bounded by MemBudget under CoW checkpoint/branch fan-out"
+suite = "e6_eval"
+
+[assumes.untrusted_subprocesses]
+description = "Untrusted child commands invoked via session.exec attempting host writes or orphan forks"
+suite = "e6_eval"
+
+[assumes.external_host_mutations]
+description = "Concurrent external edits on <project> prior to changes.commit"
+suite = "e6_eval"
+
+# ---- Guarantee bindings (Psi_B) ----
+
+[guarantees.linearizable_posix_ops]
+description = "15-test POSIX syscall smoke (Tier-0) and 16-thread stress + pjdfstest + LevelDB (Tier-1)"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.PosixRead]
+description = "Exact byte-slice POSIX read on active branch"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.slice]
+description = "Byte slice reference projection"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.content]
+description = "File content projection in active branch"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.PosixWrite]
+description = "POSIX write including sparse offset writes"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.zero_fill_sparse_gap]
+description = "Sparse write gaps zero-filled on readback"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.PosixTruncate]
+description = "POSIX truncate shrink and zero-extended grow"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.size]
+description = "File byte length observer"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.PosixRename]
+description = "POSIX same-dir and cross-dir atomic rename"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.atomic_replace]
+description = "Atomic target replacement semantics on rename"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.PosixUnlink]
+description = "POSIX unlink semantics"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.open_fh]
+description = "Open file descriptor predicate"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.readable_until_release]
+description = "Unlinked open file descriptors remain readable/writable (st_nlink==0) until close"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.PosixSymlink]
+description = "POSIX symlink creation"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.PosixReadlink]
+description = "POSIX readlink returns exact symlink target"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.valid_posix_errno]
+description = "Exact POSIX errno mapping (ENOENT, EEXIST, ENOTEMPTY, EISDIR, ENOTDIR, ENAMETOOLONG, EINVAL)"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.in_memory_only]
+description = "Static Rust auditor + runtime check verifying zero /tmp, /dev/shm, or disk backing stores"
+suite = "e6_rust_audit"
+check = "static_confinement_audit"
+
+[guarantees.no_temp_dir_backing]
+description = "No temporary directory or memfd disk backing"
+suite = "e6_rust_audit"
+check = "static_confinement_audit"
+
+[guarantees.immutable_dag_node]
+description = "Differential ReferenceModel replay verifying checkpoint DAG immutability"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.resolve_tree]
+description = "Branch/checkpoint reference tree resolution against ReferenceModel"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.branches_isolated]
+description = "Writes on one branch never mutate sibling branches or checkpoints"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.ckpt_dag_intact]
+description = "Checkpoint restore leaves all DAG nodes intact"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.exact_structural_diff]
+description = "diff.list matches sorted ReferenceModel structural diff byte-for-byte"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.before_commit]
+description = "Pre-commit execution phase predicate"
+suite = "e6_eval"
+check = "host_immutability"
+
+[guarantees.sha256]
+description = "Bit-exact recursive SHA-256 digest of <project> host directory"
+suite = "e6_eval"
+check = "host_immutability"
+
+[guarantees.host_modified_externally]
+description = "External host mutation conflict detection test"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.err_project_conflict]
+description = "changes.commit returns project-conflict error when host was externally modified"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.host_unchanged]
+description = "Host directory remains bit-for-bit identical on conflict or abort"
+suite = "e6_eval"
+check = "host_immutability"
+
+[guarantees.no_host_conflict]
+description = "Unmodified host precondition for commit"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.base_ckpt_updated]
+description = "Successful commit advances base snapshot and applies exact deltas to host"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.prompt_memory_reclaim]
+description = "changes.abort discards uncommitted deltas and reclaims memory promptly"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.cwd_in_mount]
+description = "Subprocess working directory confined inside <mount>"
+suite = "e6_eval"
+check = "exec_confinement"
+
+[guarantees.no_host_dir_writes]
+description = "Landlock LSM / confinement blocks subprocess writes to <project>"
+suite = "e6_eval"
+check = "exec_confinement"
+
+[guarantees.no_orphan_procs_after]
+description = "Process-group teardown leaves zero orphan child processes after exit/timeout"
+suite = "e6_eval"
+check = "exec_confinement"
+
+[guarantees.deadlock_free]
+description = "All RPC and VFS operations complete without deadlock within timeout"
+suite = "e6_eval"
+check = "liveness_and_lifecycle"
+
+[guarantees.op_invoked]
+description = "Operation invocation event"
+suite = "e6_eval"
+check = "liveness_and_lifecycle"
+
+[guarantees.op_returns]
+description = "Bounded-time completion of invoked VFS/RPC operation"
+suite = "e6_eval"
+check = "liveness_and_lifecycle"
+
+[guarantees.clean_unmount]
+description = "session.stop cleanly unmounts FUSE mountpoint and exits 0"
+suite = "e6_eval"
+check = "liveness_and_lifecycle"
+
+[guarantees.zero_leaked_children]
+description = "Zero leaked subprocesses after session.stop"
+suite = "e6_eval"
+check = "liveness_and_lifecycle"
+
+[guarantees.host_writes_confined_to_commit_only]
+description = "Static Rust auditor banning std::fs/libc host writes outside changes.commit scope"
+suite = "e6_rust_audit"
+check = "static_confinement_audit"
+
+[guarantees.zero_stale_kernel_dentry_on_switch_or_restore]
+description = "Immediate kernel FUSE cache coherency across branch.switch and checkpoint.restore"
+suite = "e6_eval"
+check = "mcts_replay"
+
+[guarantees.open_handles_survive_checkpoint_and_restore]
+description = "Open file descriptors survive checkpoint.create and checkpoint.restore intact"
+suite = "e6_eval"
+check = "posix_smoke"
+
+[guarantees.deterministic_sorted_diff_and_status]
+description = "Lexicographically sorted diff.list and deterministic session.status JSON responses"
+suite = "e6_eval"
+check = "mcts_replay"
+
+# ---- Objective metric bindings (m) ----
+
+[objectives.total_replay_ms]
+description = "Total wall-clock replay latency (ms) over MCTS workload"
+suite = "e6_eval"
+metric = "total_replay_ms"
+
+[objectives.ckpt_p95_ms]
+description = "p95 checkpoint.create latency (ms)"
+suite = "e6_eval"
+metric = "ckpt_p95_ms"
+
+[objectives.restore_p95_ms]
+description = "p95 checkpoint.restore latency (ms)"
+suite = "e6_eval"
+metric = "restore_p95_ms"

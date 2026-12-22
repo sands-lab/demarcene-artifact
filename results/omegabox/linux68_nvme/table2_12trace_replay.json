@@ -1,0 +1,338 @@
+{
+  "omegabox": {
+    "backend": "OmegaBox (3-way Rust)",
+    "n_traces": 12,
+    "n_ckpt": 317,
+    "n_restore": 334,
+    "total_wall_ms": 341.65,
+    "peak_rss_mb": 3.44,
+    "ckpt_mean_ms": 0.024,
+    "ckpt_p50_ms": 0.02,
+    "ckpt_p95_ms": 0.05,
+    "restore_mean_ms": 0.02,
+    "restore_p50_ms": 0.019,
+    "restore_p95_ms": 0.027,
+    "per_trace": [
+      {
+        "instance": "astropy__astropy-13453",
+        "n_ckpt": 30,
+        "n_restore": 28,
+        "wall_ms": 31.86,
+        "ckpt_mean_ms": 0.022,
+        "restore_mean_ms": 0.02
+      },
+      {
+        "instance": "astropy__astropy-14182",
+        "n_ckpt": 25,
+        "n_restore": 28,
+        "wall_ms": 28.91,
+        "ckpt_mean_ms": 0.023,
+        "restore_mean_ms": 0.019
+      },
+      {
+        "instance": "astropy__astropy-7746",
+        "n_ckpt": 25,
+        "n_restore": 28,
+        "wall_ms": 27.22,
+        "ckpt_mean_ms": 0.023,
+        "restore_mean_ms": 0.02
+      },
+      {
+        "instance": "django__django-14672",
+        "n_ckpt": 24,
+        "n_restore": 26,
+        "wall_ms": 27.58,
+        "ckpt_mean_ms": 0.023,
+        "restore_mean_ms": 0.021
+      },
+      {
+        "instance": "django__django-14997",
+        "n_ckpt": 29,
+        "n_restore": 28,
+        "wall_ms": 29.16,
+        "ckpt_mean_ms": 0.032,
+        "restore_mean_ms": 0.026
+      },
+      {
+        "instance": "matplotlib__matplotlib-23964",
+        "n_ckpt": 24,
+        "n_restore": 28,
+        "wall_ms": 29.02,
+        "ckpt_mean_ms": 0.025,
+        "restore_mean_ms": 0.02
+      },
+      {
+        "instance": "matplotlib__matplotlib-26020",
+        "n_ckpt": 26,
+        "n_restore": 28,
+        "wall_ms": 28.42,
+        "ckpt_mean_ms": 0.023,
+        "restore_mean_ms": 0.02
+      },
+      {
+        "instance": "psf__requests-863",
+        "n_ckpt": 29,
+        "n_restore": 28,
+        "wall_ms": 28.58,
+        "ckpt_mean_ms": 0.024,
+        "restore_mean_ms": 0.02
+      },
+      {
+        "instance": "pylint-dev__pylint-7080",
+        "n_ckpt": 27,
+        "n_restore": 28,
+        "wall_ms": 27.23,
+        "ckpt_mean_ms": 0.025,
+        "restore_mean_ms": 0.02
+      },
+      {
+        "instance": "pylint-dev__pylint-7228",
+        "n_ckpt": 24,
+        "n_restore": 28,
+        "wall_ms": 27.33,
+        "ckpt_mean_ms": 0.023,
+        "restore_mean_ms": 0.019
+      },
+      {
+        "instance": "sympy__sympy-17630",
+        "n_ckpt": 26,
+        "n_restore": 28,
+        "wall_ms": 27.08,
+        "ckpt_mean_ms": 0.024,
+        "restore_mean_ms": 0.019
+      },
+      {
+        "instance": "sympy__sympy-22840",
+        "n_ckpt": 28,
+        "n_restore": 28,
+        "wall_ms": 29.26,
+        "ckpt_mean_ms": 0.025,
+        "restore_mean_ms": 0.021
+      }
+    ]
+  },
+  "deltabox_lite": {
+    "backend": "deltabox-lite v0.5.0 (cbcow-private)",
+    "n_traces": 12,
+    "n_ckpt": 317,
+    "n_restore": 334,
+    "total_wall_ms": 76754.03,
+    "peak_rss_mb": 28.11,
+    "ckpt_mean_ms": 31.899,
+    "ckpt_p50_ms": 31.811,
+    "ckpt_p95_ms": 32.272,
+    "restore_mean_ms": 80.683,
+    "restore_p50_ms": 73.189,
+    "restore_p95_ms": 96.492,
+    "per_trace": [
+      {
+        "instance": "astropy__astropy-13453",
+        "n_ckpt": 30,
+        "n_restore": 28,
+        "wall_ms": 6517.19,
+        "ckpt_mean_ms": 31.79,
+        "restore_mean_ms": 80.44
+      },
+      {
+        "instance": "astropy__astropy-14182",
+        "n_ckpt": 25,
+        "n_restore": 28,
+        "wall_ms": 6355.33,
+        "ckpt_mean_ms": 31.828,
+        "restore_mean_ms": 80.663
+      },
+      {
+        "instance": "astropy__astropy-7746",
+        "n_ckpt": 25,
+        "n_restore": 28,
+        "wall_ms": 6375.48,
+        "ckpt_mean_ms": 31.889,
+        "restore_mean_ms": 80.673
+      },
+      {
+        "instance": "django__django-14672",
+        "n_ckpt": 24,
+        "n_restore": 26,
+        "wall_ms": 6135.66,
+        "ckpt_mean_ms": 31.814,
+        "restore_mean_ms": 79.682
+      },
+      {
+        "instance": "django__django-14997",
+        "n_ckpt": 29,
+        "n_restore": 28,
+        "wall_ms": 6488.13,
+        "ckpt_mean_ms": 31.843,
+        "restore_mean_ms": 80.576
+      },
+      {
+        "instance": "matplotlib__matplotlib-23964",
+        "n_ckpt": 24,
+        "n_restore": 28,
+        "wall_ms": 6343.76,
+        "ckpt_mean_ms": 31.935,
+        "restore_mean_ms": 81.243
+      },
+      {
+        "instance": "matplotlib__matplotlib-26020",
+        "n_ckpt": 26,
+        "n_restore": 28,
+        "wall_ms": 6393.36,
+        "ckpt_mean_ms": 31.838,
+        "restore_mean_ms": 81.099
+      },
+      {
+        "instance": "psf__requests-863",
+        "n_ckpt": 29,
+        "n_restore": 28,
+        "wall_ms": 6512.16,
+        "ckpt_mean_ms": 32.185,
+        "restore_mean_ms": 80.831
+      },
+      {
+        "instance": "pylint-dev__pylint-7080",
+        "n_ckpt": 27,
+        "n_restore": 28,
+        "wall_ms": 6432.98,
+        "ckpt_mean_ms": 32.091,
+        "restore_mean_ms": 80.623
+      },
+      {
+        "instance": "pylint-dev__pylint-7228",
+        "n_ckpt": 24,
+        "n_restore": 28,
+        "wall_ms": 6327.85,
+        "ckpt_mean_ms": 31.844,
+        "restore_mean_ms": 80.624
+      },
+      {
+        "instance": "sympy__sympy-17630",
+        "n_ckpt": 26,
+        "n_restore": 28,
+        "wall_ms": 6393.43,
+        "ckpt_mean_ms": 31.725,
+        "restore_mean_ms": 80.532
+      },
+      {
+        "instance": "sympy__sympy-22840",
+        "n_ckpt": 28,
+        "n_restore": 28,
+        "wall_ms": 6478.71,
+        "ckpt_mean_ms": 31.977,
+        "restore_mean_ms": 81.135
+      }
+    ]
+  },
+  "copytree": {
+    "backend": "copytree (naive)",
+    "n_traces": 12,
+    "n_ckpt": 317,
+    "n_restore": 334,
+    "total_wall_ms": 21243.62,
+    "peak_rss_mb": 20.77,
+    "ckpt_mean_ms": 22.81,
+    "ckpt_p50_ms": 22.769,
+    "ckpt_p95_ms": 23.069,
+    "restore_mean_ms": 29.245,
+    "restore_p50_ms": 29.261,
+    "restore_p95_ms": 29.77,
+    "per_trace": [
+      {
+        "instance": "astropy__astropy-13453",
+        "n_ckpt": 30,
+        "n_restore": 28,
+        "wall_ms": 1854.8,
+        "ckpt_mean_ms": 22.782,
+        "restore_mean_ms": 29.121
+      },
+      {
+        "instance": "astropy__astropy-14182",
+        "n_ckpt": 25,
+        "n_restore": 28,
+        "wall_ms": 1749.88,
+        "ckpt_mean_ms": 22.914,
+        "restore_mean_ms": 29.386
+      },
+      {
+        "instance": "astropy__astropy-7746",
+        "n_ckpt": 25,
+        "n_restore": 28,
+        "wall_ms": 1747.28,
+        "ckpt_mean_ms": 22.99,
+        "restore_mean_ms": 29.243
+      },
+      {
+        "instance": "django__django-14672",
+        "n_ckpt": 24,
+        "n_restore": 26,
+        "wall_ms": 1661.01,
+        "ckpt_mean_ms": 22.81,
+        "restore_mean_ms": 29.329
+      },
+      {
+        "instance": "django__django-14997",
+        "n_ckpt": 29,
+        "n_restore": 28,
+        "wall_ms": 1840.66,
+        "ckpt_mean_ms": 22.894,
+        "restore_mean_ms": 29.365
+      },
+      {
+        "instance": "matplotlib__matplotlib-23964",
+        "n_ckpt": 24,
+        "n_restore": 28,
+        "wall_ms": 1721.68,
+        "ckpt_mean_ms": 22.761,
+        "restore_mean_ms": 29.399
+      },
+      {
+        "instance": "matplotlib__matplotlib-26020",
+        "n_ckpt": 26,
+        "n_restore": 28,
+        "wall_ms": 1757.19,
+        "ckpt_mean_ms": 22.671,
+        "restore_mean_ms": 29.06
+      },
+      {
+        "instance": "psf__requests-863",
+        "n_ckpt": 29,
+        "n_restore": 28,
+        "wall_ms": 1839.38,
+        "ckpt_mean_ms": 22.855,
+        "restore_mean_ms": 29.273
+      },
+      {
+        "instance": "pylint-dev__pylint-7080",
+        "n_ckpt": 27,
+        "n_restore": 28,
+        "wall_ms": 1786.72,
+        "ckpt_mean_ms": 22.688,
+        "restore_mean_ms": 29.314
+      },
+      {
+        "instance": "pylint-dev__pylint-7228",
+        "n_ckpt": 24,
+        "n_restore": 28,
+        "wall_ms": 1708.87,
+        "ckpt_mean_ms": 22.677,
+        "restore_mean_ms": 29.05
+      },
+      {
+        "instance": "sympy__sympy-17630",
+        "n_ckpt": 26,
+        "n_restore": 28,
+        "wall_ms": 1768.33,
+        "ckpt_mean_ms": 22.882,
+        "restore_mean_ms": 29.235
+      },
+      {
+        "instance": "sympy__sympy-22840",
+        "n_ckpt": 28,
+        "n_restore": 28,
+        "wall_ms": 1807.83,
+        "ckpt_mean_ms": 22.788,
+        "restore_mean_ms": 29.174
+      }
+    ]
+  }
+}

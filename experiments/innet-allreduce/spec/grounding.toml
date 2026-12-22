@@ -1,0 +1,97 @@
+[meta]
+experiment = "innet-allreduce"
+boundary = "InNetAllReduce"
+description = "Executable grounding map G for Experiment E7 (InNetAllReduce)"
+
+[suites.innet_sim]
+oracle = "experiments/innet-allreduce/compiled_adapter.py:run_e7_suite"
+tier = "loop_and_gate"
+
+[suites.innet_audit]
+oracle = "experiments/innet-allreduce/compiled_adapter.py:run_e7_audit_suite"
+tier = "static"
+
+# ---- Environment & fabric physics assumptions (Phi_E) ----
+
+[assumes.fabric_mtu_bytes]
+description = "Ethernet L3/L2 MTU ceiling of 1500 bytes (1472-byte max UDP payload)"
+suite = "innet_sim"
+config = { mtu_bytes = 1500, max_udp_payload = 1472 }
+
+[assumes.fabric_link_gbps]
+description = "Full-duplex homogeneous node NIC bandwidth (10 Gbps and 100 Gbps fabrics)"
+suite = "innet_sim"
+config = { link_gbps = [10.0, 100.0] }
+
+[assumes.datagram_loss_rate]
+description = "UDP datagrams experience up to 1% packet loss (0.0 <= p <= 0.01)"
+suite = "innet_sim"
+config = { max_udp_loss_rate = 0.01 }
+
+[assumes.datagram_reorder_and_dup]
+description = "UDP datagrams may be arbitrarily reordered and occasionally duplicated in transit"
+suite = "innet_sim"
+config = { reorder_jitter_us = 40, dup_rate = 0.002 }
+
+[assumes.rdma_rc_lossless_and_doorbell_tax]
+description = "RDMA RC is lossless and FIFO-ordered per QP, requires bounded MR registration counted against aggregator memory, and incurs realistic per-WQE PCIe/doorbell overhead (~1.2 us latency, ~0.6 us issue interval) vs line-rate large transfers"
+suite = "innet_sim"
+config = { rdma_pmtu_bytes = 1024, rdma_doorbell_ns = 1200, rdma_wqe_interval_ns = 600 }
+
+[assumes.tcp_loss_cwnd_backoff]
+description = "TCP provides reliable ordered byte streams but suffers cwnd backoff and head-of-line blocking under packet loss"
+suite = "innet_sim"
+config = { tcp_mss_bytes = 1448 }
+
+[assumes.bounded_agg_memory]
+description = "Each aggregator is metered via a tamper-proof global allocator plus registered RDMA MRs against a fixed 4 MiB ceiling independent of tensor size S and worker count N"
+suite = "innet_sim"
+config = { slot_budget_bytes = 4194304 }
+
+[assumes.unknown_sparsity_apriori]
+description = "Tensor sparsity (0% dense to 99.5% sparse), overlap pattern (disjoint, partial, clustered, full), and non-aligned lengths are unknown prior to Submit()"
+suite = "innet_sim"
+
+# ---- Guarantee predicates (Psi_B) ----
+
+[guarantees.all_submitted]
+description = "Candidate compiles cleanly and all N workers invoke Submit(w, epoch, tensor) for the active collective epoch"
+suite = "innet_sim"
+check = "build_and_submit"
+
+[guarantees.numerical_sum_within_eps]
+description = "Element-wise reduced tensor matches exact f64 sum within |actual[i] - exact[i]| <= 1e-4 * |exact[i]| + 1e-5 across dense, sparse, disjoint, all-zero, negative, and non-aligned inputs"
+suite = "innet_sim"
+check = "numerical_accuracy"
+
+[guarantees.epoch_completes]
+description = "All N workers complete the epoch within the simulated time bound T with zero deadlocks or silent corruption under <=1% UDP loss, reordering, and duplication"
+suite = "innet_sim"
+check = "loss_resilient_liveness"
+
+[guarantees.within_agg_slot_budget]
+description = "Tamper-proof peak per-aggregator heap plus registered RDMA MR memory stays <= 4 MiB (4,194,304 bytes) across all tensor sizes S and worker counts N"
+suite = "innet_sim"
+check = "agg_memory_budget"
+
+[guarantees.static_confinement_clean]
+description = "Pure-Rust static confinement audit banning unsafe, OS/network/FS/thread escapes, external crates, and cross-node shared global state"
+suite = "innet_audit"
+check = "static_confinement_audit"
+
+[guarantees.multi_epoch_isolated]
+description = "Consecutive collective epochs never cross-contaminate despite delayed, reordered, or duplicated straggler packets from prior epochs"
+suite = "innet_sim"
+check = "multi_epoch_isolation"
+
+# ---- Objective metrics (m) ----
+
+[objectives.norm_completion_ms]
+description = "Mean completion time normalized by the physics dense-transfer lower bound across mixed dense and sparse workloads (lower is better)"
+suite = "innet_sim"
+metric = "norm_completion_ms"
+
+[objectives.wire_bytes_ratio]
+description = "Mean total cluster wire bytes normalized by the dense-transfer wire lower bound 2*(N-1)*S across mixed dense and sparse workloads (lower is better)"
+suite = "innet_sim"
+metric = "wire_bytes_ratio"

@@ -1,0 +1,46 @@
+// Experiment E5 B2: Self-Stabilizing In-Band Control & Survivable Forwarding
+// Strictly typed exterior boundary contract (`boundaryc` v0.2) composing B1.
+boundary SelfStabilizingDomain[s: Switch, c: Ctrl, e: Link, d: Dest] {
+  compose SurvivableDataPlane[s, e, d]
+
+  port CtrlOnPacket(c: Ctrl, pkt: Packet),
+       CtrlSetPolicy(c: Ctrl, policy: PolicyIntent),
+       CtrlLiveView(c: Ctrl) -> ControllerView
+
+  state active_ctrls: Set<Ctrl>,
+        ctrl_view[c]: ControllerView
+
+  assume arbitrary_full_state_corruption(s, c) and phantom_inflight_packets
+  assume in_band_only_no_oob_channel and no_shared_mutable_globals
+  assume (phys_connected(s, d) => arbitrary_link_and_switch_fail_and_recover(e, s))
+  assume ctrl_fail_stop_and_recover(active_ctrls >= 1)
+  assume finite_link_queues_with_optional_reordering(e)
+  assume high_rate_host_traffic_to_disconnected_dests
+  assume multiple_concurrent_controllers_without_external_consensus
+
+  guarantee always (
+    after_last_transient_fault
+    => eventually_T_ss (
+         (forall c in active_ctrls: ctrl_view[c].KnownNodes == live_switches)
+         and (forall c in active_ctrls: ctrl_view[c].KnownLinks == live_links)
+         and (forall c in active_ctrls: ctrl_view[c].ActiveControllers == active_ctrls)
+         and (forall c in active_ctrls: ctrl_view[c].ManagedSwitches == live_switches)
+         and (forall d in live_switches: loop_free_forwarding(d))
+       )
+  )
+  guarantee always (
+    stabilized and Send(s, d, pkt) and phys_connected(s, d) and !phys_dropped(pkt)
+    => eventually_T_dp (Deliver(d, pkt) and exact_payload_integrity(d, pkt))
+  )
+  guarantee always (
+    !phys_connected(s, d)
+    => eventually_T_disconn (drops_unreachable(s, d) and !starves_inband_control(s))
+  )
+  guarantee always (
+    stabilized and CtrlSetPolicy(c, policy)
+    => consistent_policy_compliance(policy) and !breaks_connectivity(d)
+  )
+
+  // Overrides B1 objective while conjoining all B1 + B2 hard guarantees
+  objective minimize (stabilization_ticks, post_failure_stretch, max_switch_state_bytes, control_overhead_ratio)
+}

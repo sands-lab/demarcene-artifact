@@ -1,0 +1,16 @@
+{
+  "backend": "DelBox (2-way, 4-core)",
+  "n_ckpt": 317,
+  "n_restore": 334,
+  "ckpt_mean_ms": 0.055,
+  "ckpt_p50_ms": 0.051,
+  "ckpt_p95_ms": 0.073,
+  "ckpt_sum_ms": 17.44,
+  "restore_mean_ms": 0.046,
+  "restore_p50_ms": 0.044,
+  "restore_p95_ms": 0.059,
+  "restore_sum_ms": 15.4,
+  "ckpt_plus_restore_ms": 32.84,
+  "total_wall_ms": 1146.75,
+  "peak_rss_mb": 22.93
+}

@@ -1,0 +1,848 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-21T01:53:21.016014+00:00",
+  "host": "cluster-node",
+  "uid": 151719,
+  "sudo_root": true,
+  "workers": 1,
+  "timeout_sec": 60,
+  "tmpfs_differential": {
+    "specfs_baseline": {
+      "tmpfs_passed_assertions": 7517,
+      "matched_pass": 5410,
+      "divergent_count": 2107,
+      "match_rate_pct": 71.97,
+      "divergences_by_file": [
+        "chmod/00.t",
+        "chmod/02.t",
+        "chmod/03.t",
+        "chmod/04.t",
+        "chmod/05.t",
+        "chmod/06.t",
+        "chmod/07.t",
+        "chmod/11.t",
+        "chown/02.t",
+        "chown/03.t",
+        "chown/04.t",
+        "chown/05.t",
+        "chown/06.t",
+        "chown/07.t",
+        "ftruncate/00.t",
+        "ftruncate/02.t",
+        "ftruncate/03.t",
+        "ftruncate/05.t",
+        "ftruncate/06.t",
+        "ftruncate/07.t",
+        "ftruncate/12.t",
+        "link/00.t",
+        "link/02.t",
+        "link/03.t",
+        "link/06.t",
+        "link/07.t",
+        "link/08.t",
+        "link/09.t",
+        "link/10.t",
+        "mkdir/00.t",
+        "mkdir/02.t",
+        "mkdir/03.t",
+        "mkdir/05.t",
+        "mkdir/06.t",
+        "mkdir/07.t",
+        "mkdir/10.t",
+        "mkfifo/00.t",
+        "mkfifo/02.t",
+        "mkfifo/03.t",
+        "mkfifo/05.t",
+        "mkfifo/06.t",
+        "mkfifo/07.t",
+        "mkfifo/09.t",
+        "mknod/00.t",
+        "mknod/02.t",
+        "mknod/03.t",
+        "mknod/05.t",
+        "mknod/06.t",
+        "mknod/07.t",
+        "mknod/08.t",
+        "mknod/11.t",
+        "open/00.t",
+        "open/02.t",
+        "open/03.t",
+        "open/05.t",
+        "open/06.t",
+        "open/07.t",
+        "open/08.t",
+        "open/12.t",
+        "open/16.t",
+        "open/22.t",
+        "open/25.t",
+        "open/26.t",
+        "rename/00.t",
+        "rename/01.t",
+        "rename/02.t",
+        "rename/04.t",
+        "rename/05.t",
+        "rename/09.t",
+        "rename/10.t",
+        "rename/11.t",
+        "rename/13.t",
+        "rename/14.t",
+        "rename/20.t",
+        "rename/23.t",
+        "rename/24.t",
+        "rmdir/00.t",
+        "rmdir/01.t",
+        "rmdir/02.t",
+        "rmdir/03.t",
+        "rmdir/05.t",
+        "rmdir/06.t",
+        "rmdir/07.t",
+        "rmdir/08.t",
+        "rmdir/11.t",
+        "symlink/00.t",
+        "symlink/02.t",
+        "symlink/03.t",
+        "symlink/05.t",
+        "symlink/06.t",
+        "symlink/07.t",
+        "symlink/08.t",
+        "truncate/00.t",
+        "truncate/02.t",
+        "truncate/03.t",
+        "truncate/05.t",
+        "truncate/06.t",
+        "truncate/07.t",
+        "truncate/12.t",
+        "unlink/00.t",
+        "unlink/02.t",
+        "unlink/03.t",
+        "unlink/05.t",
+        "unlink/06.t",
+        "unlink/07.t",
+        "unlink/11.t",
+        "utimensat/00.t",
+        "utimensat/01.t",
+        "utimensat/02.t",
+        "utimensat/04.t",
+        "utimensat/05.t",
+        "utimensat/06.t",
+        "utimensat/08.t",
+        "utimensat/09.t"
+      ],
+      "sample_divergences": [
+        {
+          "test": "chmod/00.t",
+          "assertion": 4,
+          "status": "fail",
+          "sample": "not ok 4 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0111, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 5,
+          "status": "fail",
+          "sample": "not ok 5 - tried 'symlink pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOSYS"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 6,
+          "status": "fail",
+          "sample": "not ok 6 - tried 'chmod pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 0222', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 7,
+          "status": "fail",
+          "sample": "not ok 7 - tried 'stat pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 mode', expected 0222, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 8,
+          "status": "fail",
+          "sample": "not ok 8 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0222, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 10,
+          "status": "fail",
+          "sample": "not ok 10 - tried 'unlink pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 14,
+          "status": "fail",
+          "sample": "not ok 14 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0111, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 15,
+          "status": "fail",
+          "sample": "not ok 15 - tried 'symlink pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOSYS"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 16,
+          "status": "fail",
+          "sample": "not ok 16 - tried 'chmod pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 0222', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 17,
+          "status": "fail",
+          "sample": "not ok 17 - tried 'stat pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 mode', expected 0222, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 18,
+          "status": "fail",
+          "sample": "not ok 18 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0222, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 20,
+          "status": "fail",
+          "sample": "not ok 20 - tried 'unlink pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 24,
+          "status": "fail",
+          "sample": "not ok 24 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0111, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 25,
+          "status": "fail",
+          "sample": "not ok 25 - tried 'symlink pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOSYS"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 26,
+          "status": "fail",
+          "sample": "not ok 26 - tried 'chmod pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 0222', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 27,
+          "status": "fail",
+          "sample": "not ok 27 - tried 'stat pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 mode', expected 0222, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 28,
+          "status": "fail",
+          "sample": "not ok 28 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0222, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 30,
+          "status": "fail",
+          "sample": "not ok 30 - tried 'unlink pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 34,
+          "status": "fail",
+          "sample": "not ok 34 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0111, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 35,
+          "status": "fail",
+          "sample": "not ok 35 - tried 'symlink pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOSYS"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 36,
+          "status": "fail",
+          "sample": "not ok 36 - tried 'chmod pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 0222', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 37,
+          "status": "fail",
+          "sample": "not ok 37 - tried 'stat pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 mode', expected 0222, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 38,
+          "status": "fail",
+          "sample": "not ok 38 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0222, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 40,
+          "status": "fail",
+          "sample": "not ok 40 - tried 'unlink pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 44,
+          "status": "fail",
+          "sample": "not ok 44 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0111, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 45,
+          "status": "fail",
+          "sample": "not ok 45 - tried 'symlink pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOSYS"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 46,
+          "status": "fail",
+          "sample": "not ok 46 - tried 'chmod pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 0222', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 47,
+          "status": "fail",
+          "sample": "not ok 47 - tried 'stat pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 mode', expected 0222, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 48,
+          "status": "fail",
+          "sample": "not ok 48 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0222, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 50,
+          "status": "fail",
+          "sample": "not ok 50 - tried 'unlink pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 54,
+          "status": "fail",
+          "sample": "not ok 54 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0111, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 55,
+          "status": "fail",
+          "sample": "not ok 55 - tried 'symlink pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOSYS"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 56,
+          "status": "fail",
+          "sample": "not ok 56 - tried 'chmod pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 0222', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 57,
+          "status": "fail",
+          "sample": "not ok 57 - tried 'stat pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9 mode', expected 0222, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 58,
+          "status": "fail",
+          "sample": "not ok 58 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0222, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 60,
+          "status": "fail",
+          "sample": "not ok 60 - tried 'unlink pjdfstest_eb0e31498843f9a4dfc49f7b56a688b9', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 64,
+          "status": "fail",
+          "sample": "not ok 64"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 68,
+          "status": "fail",
+          "sample": "not ok 68"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 72,
+          "status": "fail",
+          "sample": "not ok 72"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 76,
+          "status": "fail",
+          "sample": "not ok 76"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 80,
+          "status": "fail",
+          "sample": "not ok 80"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 84,
+          "status": "fail",
+          "sample": "not ok 84"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 112,
+          "status": "fail",
+          "sample": "not ok 112 - tried '-u 65534 -g 65534 chmod pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a 02755', expected 0, got EPERM"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 113,
+          "status": "fail",
+          "sample": "not ok 113 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 02755, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 114,
+          "status": "fail",
+          "sample": "not ok 114 - tried '-u 65534 -g 65534 chmod pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a 0755', expected 0, got EPERM"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 115,
+          "status": "fail",
+          "sample": "not ok 115 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0755, got 0777"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 116,
+          "status": "fail",
+          "sample": "not ok 116 - tried '-u 65534 -g 65533 chmod pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a 02755', expected 0, got EPERM"
+        },
+        {
+          "test": "chmod/00.t",
+          "assertion": 117,
+          "status": "fail",
+          "sample": "not ok 117 - tried 'stat pjdfstest_5ec6ae742a303d35c91ee46f461b5a1a mode', expected 0755, got 0777"
+        },
+        {
+          "test": "chmod/02.t",
+          "assertion": 3,
+          "status": "fail",
+          "sample": "not ok 3 - tried 'stat b7e81fb746829a41cce23c4eb51550dc043751c mode', expected 0620, got 0777"
+        },
+        {
+          "test": "chmod/02.t",
+          "assertion": 5,
+          "status": "fail",
+          "sample": "not ok 5 - tried 'chmod b7e81fb746829a41cce23c4eb51550dc043751cx 0620', expected ENAMETOOLONG, got ENOENT"
+        },
+        {
+          "test": "chmod/03.t",
+          "assertion": 1,
+          "status": "fail",
+          "sample": "not ok 1 - tried 'create d36dcec60e5809cc002/4a4ebb0b8514f9b25dd/36b6e272595c44110de/7bb6d7c0514d70d29f1/8a7eafeacd99221dbca/d1043e6985c870c819f/b01c2ca2fc45be6b691/491f5cd5ce50baf57c6/f63b50f19ac4bcf"
+        },
+        {
+          "test": "chmod/03.t",
+          "assertion": 2,
+          "status": "fail",
+          "sample": "not ok 2 - tried 'chmod d36dcec60e5809cc002/4a4ebb0b8514f9b25dd/36b6e272595c44110de/7bb6d7c0514d70d29f1/8a7eafeacd99221dbca/d1043e6985c870c819f/b01c2ca2fc45be6b691/491f5cd5ce50baf57c6/f63b50f19ac4bcfd"
+        },
+        {
+          "test": "chmod/03.t",
+          "assertion": 3,
+          "status": "fail",
+          "sample": "not ok 3 - tried 'stat d36dcec60e5809cc002/4a4ebb0b8514f9b25dd/36b6e272595c44110de/7bb6d7c0514d70d29f1/8a7eafeacd99221dbca/d1043e6985c870c819f/b01c2ca2fc45be6b691/491f5cd5ce50baf57c6/f63b50f19ac4bcfdb"
+        },
+        {
+          "test": "chmod/03.t",
+          "assertion": 4,
+          "status": "fail",
+          "sample": "not ok 4 - tried 'unlink d36dcec60e5809cc002/4a4ebb0b8514f9b25dd/36b6e272595c44110de/7bb6d7c0514d70d29f1/8a7eafeacd99221dbca/d1043e6985c870c819f/b01c2ca2fc45be6b691/491f5cd5ce50baf57c6/f63b50f19ac4bcf"
+        },
+        {
+          "test": "chmod/04.t",
+          "assertion": 4,
+          "status": "fail",
+          "sample": "not ok 4 - tried 'symlink pjdfstest_3177fb3784e2b158e4f65583fc158949 pjdfstest_89a4333667c2726ab7bd25b3d20dc3a5/pjdfstest_23d422d2770c831f47aa9041e66d1483', expected 0, got ENOSYS"
+        },
+        {
+          "test": "chmod/04.t",
+          "assertion": 6,
+          "status": "fail",
+          "sample": "not ok 6 - tried 'unlink pjdfstest_89a4333667c2726ab7bd25b3d20dc3a5/pjdfstest_23d422d2770c831f47aa9041e66d1483', expected 0, got ENOENT"
+        },
+        {
+          "test": "chmod/05.t",
+          "assertion": 5,
+          "status": "fail",
+          "sample": "not ok 5 - tried '-u 65534 -g 65534 chmod pjdfstest_e920f0a103ff1d2a6bb00b9b6df63dc1/pjdfstest_67f91cfb77ddf4c03ded29c2ebd447bb 0642', expected 0, got EPERM"
+        },
+        {
+          "test": "chmod/05.t",
+          "assertion": 6,
+          "status": "fail",
+          "sample": "not ok 6 - tried '-u 65534 -g 65534 stat pjdfstest_e920f0a103ff1d2a6bb00b9b6df63dc1/pjdfstest_67f91cfb77ddf4c03ded29c2ebd447bb mode', expected 0642, got 0777"
+        },
+        {
+          "test": "chmod/05.t",
+          "assertion": 8,
+          "status": "fail",
+          "sample": "not ok 8 - tried '-u 65534 -g 65534 chmod pjdfstest_e920f0a103ff1d2a6bb00b9b6df63dc1/pjdfstest_67f91cfb77ddf4c03ded29c2ebd447bb 0620', expected EACCES, got EPERM"
+        },
+        {
+          "test": "chmod/05.t",
+          "assertion": 10,
+          "status": "fail",
+          "sample": "not ok 10 - tried '-u 65534 -g 65534 chmod pjdfstest_e920f0a103ff1d2a6bb00b9b6df63dc1/pjdfstest_67f91cfb77ddf4c03ded29c2ebd447bb 0420', expected 0, got EPERM"
+        }
+      ]
+    }
+  },
+  "systems": {
+    "tmpfs": {
+      "files_total": 238,
+      "files_timed_out": 1,
+      "daemon_crashes": 0,
+      "crashed_files": [],
+      "assertions_total": 7519,
+      "assertions_passed": 7517,
+      "assertions_failed": 2,
+      "assertions_skipped": 0,
+      "pass_rate_pct": 99.97,
+      "categories": {
+        "chflags": {
+          "files": 14,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chmod": {
+          "files": 13,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 327,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chown": {
+          "files": 11,
+          "timeouts": 1,
+          "crashes": 0,
+          "passed": 217,
+          "failed": 1,
+          "skipped": 0
+        },
+        "ftruncate": {
+          "files": 15,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 89,
+          "failed": 0,
+          "skipped": 0
+        },
+        "granular": {
+          "files": 7,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "link": {
+          "files": 18,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 359,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mkdir": {
+          "files": 13,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 118,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mkfifo": {
+          "files": 13,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 120,
+          "failed": 0,
+          "skipped": 0
+        },
+        "mknod": {
+          "files": 12,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 186,
+          "failed": 0,
+          "skipped": 0
+        },
+        "open": {
+          "files": 27,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 337,
+          "failed": 0,
+          "skipped": 0
+        },
+        "posix_fallocate": {
+          "files": 1,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rename": {
+          "files": 25,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 4857,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rmdir": {
+          "files": 16,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 145,
+          "failed": 0,
+          "skipped": 0
+        },
+        "symlink": {
+          "files": 13,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 95,
+          "failed": 0,
+          "skipped": 0
+        },
+        "truncate": {
+          "files": 15,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 84,
+          "failed": 0,
+          "skipped": 0
+        },
+        "unlink": {
+          "files": 15,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 439,
+          "failed": 1,
+          "skipped": 0
+        },
+        "utimensat": {
+          "files": 10,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 122,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "specfs_baseline": {
+      "files_total": 238,
+      "files_timed_out": 1,
+      "daemon_crashes": 13,
+      "crashed_files": [
+        {
+          "file": "chmod/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "chown/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "ftruncate/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "link/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "mkdir/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "mkfifo/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "mknod/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "open/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "rename/02.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "rmdir/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "symlink/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "truncate/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        },
+        {
+          "file": "unlink/03.t",
+          "detail": "exit_code=-6 stderr=Fuse library version 2.9\nabout to call fuse_main\natomfs-fuse: results/pjdfs-sp4-101897/work/b_specfs/util.c:90: splitDirs: Assertion `num < MAX_PATH_LEN-1' failed."
+        }
+      ],
+      "assertions_total": 7513,
+      "assertions_passed": 5410,
+      "assertions_failed": 2103,
+      "assertions_skipped": 0,
+      "pass_rate_pct": 72.01,
+      "categories": {
+        "chflags": {
+          "files": 14,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        "chmod": {
+          "files": 13,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 179,
+          "failed": 148,
+          "skipped": 0
+        },
+        "chown": {
+          "files": 11,
+          "timeouts": 1,
+          "crashes": 1,
+          "passed": 141,
+          "failed": 77,
+          "skipped": 0
+        },
+        "ftruncate": {
+          "files": 15,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 72,
+          "failed": 17,
+          "skipped": 0
+        },
+        "granular": {
+          "files": 7,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "link": {
+          "files": 18,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 199,
+          "failed": 160,
+          "skipped": 0
+        },
+        "mkdir": {
+          "files": 13,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 89,
+          "failed": 29,
+          "skipped": 0
+        },
+        "mkfifo": {
+          "files": 13,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 90,
+          "failed": 30,
+          "skipped": 0
+        },
+        "mknod": {
+          "files": 12,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 134,
+          "failed": 52,
+          "skipped": 0
+        },
+        "open": {
+          "files": 27,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 180,
+          "failed": 157,
+          "skipped": 0
+        },
+        "posix_fallocate": {
+          "files": 1,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rename": {
+          "files": 25,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 3709,
+          "failed": 1148,
+          "skipped": 0
+        },
+        "rmdir": {
+          "files": 16,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 104,
+          "failed": 41,
+          "skipped": 0
+        },
+        "symlink": {
+          "files": 13,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 56,
+          "failed": 39,
+          "skipped": 0
+        },
+        "truncate": {
+          "files": 15,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 66,
+          "failed": 18,
+          "skipped": 0
+        },
+        "unlink": {
+          "files": 15,
+          "timeouts": 0,
+          "crashes": 1,
+          "passed": 288,
+          "failed": 152,
+          "skipped": 0
+        },
+        "utimensat": {
+          "files": 10,
+          "timeouts": 0,
+          "crashes": 0,
+          "passed": 81,
+          "failed": 35,
+          "skipped": 0
+        }
+      }
+    }
+  }
+}

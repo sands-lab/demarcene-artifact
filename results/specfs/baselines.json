@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-19T18:19:06Z",
+  "host": "cluster-node",
+  "locked_mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+  "specfs_repo_sha": "92c12be1da11f62f7af90e4a7471190a325ec498",
+  "binaries": {
+    "sysspec_base": null,
+    "sysspec_ext4": null
+  },
+  "systems": {
+    "null_fuse": {
+      "arms": {
+        "i_general": {
+          "passed": true,
+          "throughput": 116404.21,
+          "p99_us": 244.62,
+          "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+          "bench_details": {
+            "workload": "general",
+            "throughput": 116404.21,
+            "throughput_unit": "composite_score",
+            "p99_us": 244.62,
+            "meta": {
+              "ops": 960.0,
+              "elapsed_sec": 0.0239,
+              "throughput_ops_s": 40171.43,
+              "p50_us": 92.16,
+              "p99_us": 120.49
+            },
+            "io": {
+              "engine": "python_pread_pwrite",
+              "elapsed_sec": 0.0166,
+              "throughput_mb_s": 1926.37,
+              "throughput_ops_s": 15410.99,
+              "p50_us": 104.12,
+              "p99_us": 244.62
+            }
+          }
+        },
+        "i_io": {
+          "passed": true,
+          "throughput": 2361.03,
+          "p99_us": 171.58,
+          "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+          "bench_details": {
+            "workload": "io",
+            "throughput": 2361.03,
+            "throughput_unit": "MB/s",
+            "p99_us": 171.58,
+            "io": {
+              "engine": "python_pread_pwrite",
+              "elapsed_sec": 0.0271,
+              "throughput_mb_s": 2361.03,
+              "throughput_ops_s": 18888.27,
+              "p50_us": 82.35,
+              "p99_us": 171.58
+            }
+          }
+        },
+        "i_meta": {
+          "passed": true,
+          "throughput": 42485.77,
+          "p99_us": 149.22,
+          "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+          "bench_details": {
+            "workload": "meta",
+            "throughput": 42485.77,
+            "throughput_unit": "ops/s",
+            "p99_us": 149.22,
+            "meta": {
+              "ops": 1600.0,
+              "elapsed_sec": 0.0377,
+              "throughput_ops_s": 42485.77,
+              "p50_us": 87.65,
+              "p99_us": 149.22
+            }
+          }
+        }
+      }
+    },
+    "tmpfs": {
+      "arms": {
+        "i_general": {
+          "passed": true,
+          "throughput": 263705.87,
+          "p99_us": 133.03,
+          "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+          "bench_details": {
+            "workload": "general",
+            "throughput": 263705.87,
+            "throughput_unit": "composite_score",
+            "p99_us": 133.03,
+            "meta": {
+              "ops": 960.0,
+              "elapsed_sec": 0.0117,
+              "throughput_ops_s": 81720.74,
+              "p50_us": 40.12,
+              "p99_us": 133.03
+            },
+            "io": {
+              "engine": "python_pread_pwrite",
+              "elapsed_sec": 0.0072,
+              "throughput_mb_s": 4456.91,
+              "throughput_ops_s": 35655.29,
+              "p50_us": 46.97,
+              "p99_us": 98.67
+            }
+          }
+        },
+        "i_meta": {
+          "passed": true,
+          "throughput": 87639.14,
+          "p99_us": 68.59,
+          "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+          "bench_details": {
+            "workload": "meta",
+            "throughput": 87639.14,
+            "throughput_unit": "ops/s",
+            "p99_us": 68.59,
+            "meta": {
+              "ops": 1600.0,
+              "elapsed_sec": 0.0183,
+              "throughput_ops_s": 87639.14,
+              "p50_us": 39.51,
+              "p99_us": 68.59
+            }
+          }
+        }
+      }
+    }
+  }
+}

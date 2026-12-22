@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-20T23:08:43.533326+00:00",
+  "host": "cluster-node",
+  "sudo_root": true,
+  "trials": 3,
+  "systems": {
+    "tmpfs": {
+      "createfiles": {
+        "trials": 0,
+        "note": "n and pre-allocation of filesets completed\n0.579: Starting 1 filecreate instances\n1.584: Running...\n2.584: Run took 1 seconds...\n2.584: Shutting down processes\n\n2.216: WARNING! Run stopped early:\n                flowop createfile1-1 could not obtain a file. Please\n                reduce runtime, increase fileset entries ($nfiles), or switch modes.\n"
+      },
+      "varmail": {
+        "trials": 3,
+        "ops_per_sec_median": 307156.7,
+        "mb_per_sec_median": 1127.5,
+        "ms_per_op_median": 0.006,
+        "runs": [
+          {
+            "ops_per_sec": 307156.716,
+            "mb_per_sec": 1130.9,
+            "ms_per_op": 0.006,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 307838.389,
+            "mb_per_sec": 1127.5,
+            "ms_per_op": 0.006,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 304909.34,
+            "mb_per_sec": 1118.3,
+            "ms_per_op": 0.006,
+            "exit_code": 0
+          }
+        ]
+      },
+      "fileserver": {
+        "trials": 3,
+        "ops_per_sec_median": 227249.3,
+        "mb_per_sec_median": 1644.5,
+        "ms_per_op_median": 0.008,
+        "runs": [
+          {
+            "ops_per_sec": 226150.081,
+            "mb_per_sec": 1637.8,
+            "ms_per_op": 0.008,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 227249.271,
+            "mb_per_sec": 1644.5,
+            "ms_per_op": 0.008,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 229047.871,
+            "mb_per_sec": 1654.0,
+            "ms_per_op": 0.008,
+            "exit_code": 0
+          }
+        ]
+      }
+    },
+    "i_meta": {
+      "createfiles": {
+        "trials": 3,
+        "ops_per_sec_median": 13339.5,
+        "mb_per_sec_median": 69.5,
+        "ms_per_op_median": 0.291,
+        "runs": [
+          {
+            "ops_per_sec": 13378.047,
+            "mb_per_sec": 69.7,
+            "ms_per_op": 0.29,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 12952.163,
+            "mb_per_sec": 67.5,
+            "ms_per_op": 0.299,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 13339.531,
+            "mb_per_sec": 69.5,
+            "ms_per_op": 0.291,
+            "exit_code": 0
+          }
+        ]
+      },
+      "varmail": {
+        "trials": 3,
+        "ops_per_sec_median": 25437.6,
+        "mb_per_sec_median": 96.2,
+        "ms_per_op_median": 0.147,
+        "runs": [
+          {
+            "ops_per_sec": 24786.845,
+            "mb_per_sec": 92.9,
+            "ms_per_op": 0.151,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 25437.576,
+            "mb_per_sec": 96.2,
+            "ms_per_op": 0.147,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 26160.346,
+            "mb_per_sec": 96.7,
+            "ms_per_op": 0.144,
+            "exit_code": 0
+          }
+        ]
+      },
+      "fileserver": {
+        "trials": 3,
+        "ops_per_sec_median": 19726.6,
+        "mb_per_sec_median": 141.7,
+        "ms_per_op_median": 0.193,
+        "runs": [
+          {
+            "ops_per_sec": 19257.533,
+            "mb_per_sec": 136.3,
+            "ms_per_op": 0.197,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 20081.646,
+            "mb_per_sec": 144.5,
+            "ms_per_op": 0.189,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 19726.634,
+            "mb_per_sec": 141.7,
+            "ms_per_op": 0.193,
+            "exit_code": 0
+          }
+        ]
+      }
+    },
+    "i_io": {
+      "createfiles": {
+        "trials": 3,
+        "ops_per_sec_median": 11706.7,
+        "mb_per_sec_median": 61.0,
+        "ms_per_op_median": 0.332,
+        "runs": [
+          {
+            "ops_per_sec": 13068.834,
+            "mb_per_sec": 68.1,
+            "ms_per_op": 0.297,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 11235.852,
+            "mb_per_sec": 58.5,
+            "ms_per_op": 0.346,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 11706.708,
+            "mb_per_sec": 61.0,
+            "ms_per_op": 0.332,
+            "exit_code": 0
+          }
+        ]
+      },
+      "varmail": {
+        "trials": 3,
+        "ops_per_sec_median": 20569.8,
+        "mb_per_sec_median": 76.2,
+        "ms_per_op_median": 0.185,
+        "runs": [
+          {
+            "ops_per_sec": 20569.806,
+            "mb_per_sec": 74.0,
+            "ms_per_op": 0.185,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 20830.536,
+            "mb_per_sec": 80.6,
+            "ms_per_op": 0.182,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 20227.77,
+            "mb_per_sec": 76.2,
+            "ms_per_op": 0.188,
+            "exit_code": 0
+          }
+        ]
+      },
+      "fileserver": {
+        "trials": 3,
+        "ops_per_sec_median": 15619.6,
+        "mb_per_sec_median": 109.3,
+        "ms_per_op_median": 0.245,
+        "runs": [
+          {
+            "ops_per_sec": 15385.446,
+            "mb_per_sec": 107.8,
+            "ms_per_op": 0.249,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 15619.577,
+            "mb_per_sec": 109.3,
+            "ms_per_op": 0.245,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 15643.212,
+            "mb_per_sec": 109.7,
+            "ms_per_op": 0.244,
+            "exit_code": 0
+          }
+        ]
+      }
+    },
+    "specfs_baseline": {
+      "createfiles": {
+        "trials": 3,
+        "ops_per_sec_median": 8028.9,
+        "mb_per_sec_median": 41.8,
+        "ms_per_op_median": 0.489,
+        "runs": [
+          {
+            "ops_per_sec": 8969.881,
+            "mb_per_sec": 46.7,
+            "ms_per_op": 0.436,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 7716.305,
+            "mb_per_sec": 40.2,
+            "ms_per_op": 0.509,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 8028.86,
+            "mb_per_sec": 41.8,
+            "ms_per_op": 0.489,
+            "exit_code": 0
+          }
+        ]
+      },
+      "varmail": {
+        "trials": 3,
+        "ops_per_sec_median": 15622.4,
+        "mb_per_sec_median": 59.1,
+        "ms_per_op_median": 0.246,
+        "runs": [
+          {
+            "ops_per_sec": 15622.433,
+            "mb_per_sec": 55.9,
+            "ms_per_op": 0.246,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 15116.61,
+            "mb_per_sec": 68.5,
+            "ms_per_op": 0.255,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 15785.123,
+            "mb_per_sec": 59.1,
+            "ms_per_op": 0.244,
+            "exit_code": 0
+          }
+        ]
+      },
+      "fileserver": {
+        "trials": 3,
+        "ops_per_sec_median": 12278.4,
+        "mb_per_sec_median": 85.8,
+        "ms_per_op_median": 0.315,
+        "runs": [
+          {
+            "ops_per_sec": 12088.041,
+            "mb_per_sec": 84.1,
+            "ms_per_op": 0.32,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 12278.434,
+            "mb_per_sec": 85.8,
+            "ms_per_op": 0.315,
+            "exit_code": 0
+          },
+          {
+            "ops_per_sec": 12377.73,
+            "mb_per_sec": 86.9,
+            "ms_per_op": 0.312,
+            "exit_code": 0
+          }
+        ]
+      }
+    }
+  }
+}

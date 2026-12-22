@@ -1,0 +1,50 @@
+{
+  "omegabox": {
+    "backend": "OmegaBox (3-way, 4-core)",
+    "n_ckpt": 317,
+    "n_restore": 334,
+    "ckpt_mean_ms": 0.022,
+    "ckpt_p50_ms": 0.02,
+    "ckpt_p95_ms": 0.029,
+    "ckpt_sum_ms": 6.9,
+    "restore_mean_ms": 0.019,
+    "restore_p50_ms": 0.019,
+    "restore_p95_ms": 0.021,
+    "restore_sum_ms": 6.37,
+    "ckpt_plus_restore_ms": 13.28,
+    "total_wall_ms": 262.0,
+    "peak_rss_mb": 3.45
+  },
+  "deltabox_lite": {
+    "backend": "deltabox-lite v0.5.0 (4-core)",
+    "n_ckpt": 317,
+    "n_restore": 334,
+    "ckpt_mean_ms": 0.853,
+    "ckpt_p50_ms": 0.831,
+    "ckpt_p95_ms": 1.083,
+    "ckpt_sum_ms": 270.47,
+    "restore_mean_ms": 2.358,
+    "restore_p50_ms": 2.058,
+    "restore_p95_ms": 5.07,
+    "restore_sum_ms": 787.7,
+    "ckpt_plus_restore_ms": 1058.17,
+    "total_wall_ms": 40055.75,
+    "peak_rss_mb": 34.72
+  },
+  "copytree": {
+    "backend": "copytree (4-core)",
+    "n_ckpt": 317,
+    "n_restore": 334,
+    "ckpt_mean_ms": 22.59,
+    "ckpt_p50_ms": 22.548,
+    "ckpt_p95_ms": 22.827,
+    "ckpt_sum_ms": 7160.89,
+    "restore_mean_ms": 28.955,
+    "restore_p50_ms": 29.014,
+    "restore_p95_ms": 29.468,
+    "restore_sum_ms": 9671.0,
+    "ckpt_plus_restore_ms": 16831.88,
+    "total_wall_ms": 20986.66,
+    "peak_rss_mb": 20.74
+  }
+}

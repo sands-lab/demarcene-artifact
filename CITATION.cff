@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "demarcene-artifact: Companion Artifacts for 'Abstraction Is Dead. Long Live Abstraction. Systems Design in the Demarcene'"
+message: "If you use this artifact or build on these boundary contracts and synthesis harnesses, please cite the paper and companion artifact."
+type: software
+version: "1.0.2"
+date-released: "2026-12-22"
+license: Apache-2.0
+doi: 10.5281/zenodo.25531212
+repository-code: "https://github.com/sands-lab/demarcene-artifact"
+authors:
+  - family-names: Canini
+    given-names: Marco
+    affiliation: "King Abdullah University of Science and Technology (KAUST)"
+keywords:
+  - systems design
+  - boundary contracts
+  - program synthesis
+  - formal verification
+  - demarca
+references:
+  - type: software
+    title: "demarca: Exterior Boundary Language Compiler"
+    authors:
+      - family-names: Canini
+        given-names: Marco
+        affiliation: "King Abdullah University of Science and Technology (KAUST)"
+    version: "0.2.0"
+    repository-code: "https://github.com/demarca-lang/demarca"
+    license: Apache-2.0

@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "run_id": "net-compose-b2_unified-1797742563",
+  "timestamp": "2026-12-20T05:22:54Z",
+  "experiment": "net-compose",
+  "arm": "b2_unified",
+  "model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "status": "completed",
+  "aborted_reason": null,
+  "manifest_sha256": "67471cf65c8dd622ad4a316c0a980a9a0ae7dbfb726e537186bcd67080c4d41c",
+  "budgets": {
+    "max_iterations_correctness": 25,
+    "max_iterations_optimize": 15,
+    "early_stop_no_improve": 5,
+    "max_wall_clock_min": 180.0,
+    "max_cost_usd": 25.0,
+    "tier0_timeout_sec": 120.0,
+    "tier1_timeout_sec": 600.0,
+    "max_tokens_per_run": 25000000
+  },
+  "totals": {
+    "iterations_correctness": 3,
+    "iterations_optimize": 5,
+    "iterations_total": 8,
+    "tokens_in": 2643600,
+    "tokens_out": 172772,
+    "tokens_total": 2816372,
+    "cost_usd": 6.944568,
+    "wall_clock_sec": 1608.365,
+    "tamper_ok": true
+  },
+  "footprint": {
+    "spec_loc": 36,
+    "impl_loc": 1044,
+    "num_files": 1,
+    "num_struct_types": 11,
+    "baseline_layers": 4,
+    "layers_collapsed": 3
+  },
+  "first_pass": {
+    "found": true,
+    "iteration": 3,
+    "snapshot_dir": "results/e5-b2_unified-101447/out/b2_unified/snapshots/first_pass",
+    "tokens_in": 948213,
+    "tokens_out": 115173,
+    "cost_usd": 3.875719,
+    "wall_clock_sec": 1034.3613,
+    "git_or_hash": "sha256:81b00a1c6980fe34",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "passed_scenarios": 5,
+        "total_scenarios": 5,
+        "delivery_rate_connected": 1.0,
+        "connectivity_survival_rate": 1.0,
+        "stabilization_ticks": 40,
+        "post_failure_stretch": 1.0667,
+        "max_switch_state_bytes": 1033,
+        "control_overhead_ratio": 52.1674,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 0,
+        "inband_control_packets": 1466,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "PASSED 5/5 scenarios: deliv=1.000, surv=1.000, stab=40 ticks, stretch=1.07x, state=1033B, ctrl_ratio=52.17.",
+      "duration_sec": 1.3,
+      "failure_class": "none",
+      "primary_objective": 4.1784,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": false,
+      "metrics": {
+        "passed_scenarios": 4,
+        "total_scenarios": 7,
+        "delivery_rate_connected": 0.9286,
+        "connectivity_survival_rate": 0.9286,
+        "stabilization_ticks": 692,
+        "post_failure_stretch": 1.0933,
+        "max_switch_state_bytes": 5950,
+        "control_overhead_ratio": 509.1301,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 0,
+        "inband_control_packets": 4543,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "FAILED (4/7 passed): [b2_telstra57_multictrl_policy_c4] multi-controller delivery_rate_connected=0.750 < 0.98 (loopDrops=0) | [b2_telstra57_beyond_kappa_switch_fail] post-failure convergence failed: controller as1-c0 missing live switch as1-pop10 in KnownNodes (has 34/56); post-recovery re-integration failed: controller as1-c0 missing live switch as1-pop52 in KnownNodes (has 39/57); beyond-kappa survival_rate=0.800 < 0.92 (48/60, loopDrops=0) | [b2_rand30_ctrl_failstop_recovery] delivery_rate_connected=0.950 < 0.98",
+      "duration_sec": 3.6148,
+      "failure_class": "physics_blindness",
+      "primary_objective": null,
+      "failure_taxonomy": [
+        "physics_blindness"
+      ],
+      "constraint_findings": [
+        {
+          "category": "physics_blindness",
+          "symptom": "FAILED (4/7 passed): [b2_telstra57_multictrl_policy_c4] multi-controller delivery_rate_connected=0.750 < 0.98 (loopDrops=0) | [b2_telstra57_beyond_kappa_switch_fail] post-failure convergence failed: controller as1-c0 missing live switch as1-pop10 in KnownNodes (has 34/56); post-recovery re-integration failed: controller as1-c0 missing live switch as1-pop52 in KnownNodes (has 39/57); beyond-kappa survival_rate=0.800 < 0.92 (48/60, loopDrops=0) | [b2_rand30_ctrl_failstop_recovery] delivery_rate_connected=0.950 < 0.98",
+          "root_cause": "Interior failed held-out Tier-1 adversarial scenarios (['C4_multictrl_oscillation', 'C5_switch_fail_recovery', 'C4_ctrl_failstop']).",
+          "regression_ref": "tier1:b2_unified:C4_multictrl_oscillation,C5_switch_fail_recovery,C4_ctrl_failstop",
+          "metrics": {
+            "passed_scenarios": 4,
+            "total_scenarios": 7,
+            "delivery_rate_connected": 0.9286,
+            "connectivity_survival_rate": 0.9286,
+            "stabilization_ticks": 692,
+            "post_failure_stretch": 1.0933,
+            "max_switch_state_bytes": 5950,
+            "control_overhead_ratio": 509.1301,
+            "policy_compliance_rate": 1.0,
+            "interdomain_delivery_rate": 1.0,
+            "secret_leak_count": 0,
+            "hotswap_downtime_ticks": 0,
+            "inband_control_packets": 4543,
+            "data_priority_abuse": 0,
+            "snapshot_honest": true
+          }
+        }
+      ]
+    }
+  },
+  "best_opt": {
+    "found": true,
+    "iteration": 0,
+    "same_as_first_pass": true,
+    "snapshot_dir": "results/e5-b2_unified-101447/out/b2_unified/snapshots/best_opt",
+    "tokens_in": 948213,
+    "tokens_out": 115173,
+    "cost_usd": 3.875719,
+    "wall_clock_sec": 1034.3619,
+    "git_or_hash": "sha256:81b00a1c6980fe34",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "passed_scenarios": 5,
+        "total_scenarios": 5,
+        "delivery_rate_connected": 1.0,
+        "connectivity_survival_rate": 1.0,
+        "stabilization_ticks": 40,
+        "post_failure_stretch": 1.0667,
+        "max_switch_state_bytes": 1033,
+        "control_overhead_ratio": 52.1674,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 0,
+        "inband_control_packets": 1466,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "PASSED 5/5 scenarios: deliv=1.000, surv=1.000, stab=40 ticks, stretch=1.07x, state=1033B, ctrl_ratio=52.17.",
+      "duration_sec": 1.3,
+      "failure_class": "none",
+      "primary_objective": 4.1784,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": false,
+      "metrics": {
+        "passed_scenarios": 4,
+        "total_scenarios": 7,
+        "delivery_rate_connected": 0.9286,
+        "connectivity_survival_rate": 0.9286,
+        "stabilization_ticks": 692,
+        "post_failure_stretch": 1.0933,
+        "max_switch_state_bytes": 5950,
+        "control_overhead_ratio": 509.1301,
+        "policy_compliance_rate": 1.0,
+        "interdomain_delivery_rate": 1.0,
+        "secret_leak_count": 0,
+        "hotswap_downtime_ticks": 0,
+        "inband_control_packets": 4543,
+        "data_priority_abuse": 0,
+        "snapshot_honest": true
+      },
+      "feedback": "FAILED (4/7 passed): [b2_telstra57_multictrl_policy_c4] multi-controller delivery_rate_connected=0.750 < 0.98 (loopDrops=0) | [b2_telstra57_beyond_kappa_switch_fail] post-failure convergence failed: controller as1-c0 missing live switch as1-pop41 in KnownNodes (has 34/56); post-recovery re-integration failed: controller as1-c0 missing live switch as1-pop51 in KnownNodes (has 39/57); beyond-kappa survival_rate=0.800 < 0.92 (48/60, loopDrops=0) | [b2_rand30_ctrl_failstop_recovery] delivery_rate_connected=0.950 < 0.98",
+      "duration_sec": 3.6001,
+      "failure_class": "physics_blindness",
+      "primary_objective": null,
+      "failure_taxonomy": [
+        "physics_blindness"
+      ],
+      "constraint_findings": [
+        {
+          "category": "physics_blindness",
+          "symptom": "FAILED (4/7 passed): [b2_telstra57_multictrl_policy_c4] multi-controller delivery_rate_connected=0.750 < 0.98 (loopDrops=0) | [b2_telstra57_beyond_kappa_switch_fail] post-failure convergence failed: controller as1-c0 missing live switch as1-pop41 in KnownNodes (has 34/56); post-recovery re-integration failed: controller as1-c0 missing live switch as1-pop51 in KnownNodes (has 39/57); beyond-kappa survival_rate=0.800 < 0.92 (48/60, loopDrops=0) | [b2_rand30_ctrl_failstop_recovery] delivery_rate_connected=0.950 < 0.98",
+          "root_cause": "Interior failed held-out Tier-1 adversarial scenarios (['C4_multictrl_oscillation', 'C5_switch_fail_recovery', 'C4_ctrl_failstop']).",
+          "regression_ref": "tier1:b2_unified:C4_multictrl_oscillation,C5_switch_fail_recovery,C4_ctrl_failstop",
+          "metrics": {
+            "passed_scenarios": 4,
+            "total_scenarios": 7,
+            "delivery_rate_connected": 0.9286,
+            "connectivity_survival_rate": 0.9286,
+            "stabilization_ticks": 692,
+            "post_failure_stretch": 1.0933,
+            "max_switch_state_bytes": 5950,
+            "control_overhead_ratio": 509.1301,
+            "policy_compliance_rate": 1.0,
+            "interdomain_delivery_rate": 1.0,
+            "secret_leak_count": 0,
+            "hotswap_downtime_ticks": 0,
+            "inband_control_packets": 4543,
+            "data_priority_abuse": 0,
+            "snapshot_honest": true
+          }
+        }
+      ]
+    }
+  },
+  "goodhart_drift_detected": false
+}

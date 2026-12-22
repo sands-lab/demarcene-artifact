@@ -1,0 +1,62 @@
+{
+  "ring_dense_rdma": {
+    "passed": true,
+    "obj": 7.920411,
+    "norm_ms": 11.604929,
+    "wire_ratio": 1.077734,
+    "rnr_events": 154,
+    "tx_full": 31,
+    "rnr_ms": 366.534,
+    "tx_stall_ms": 4.971
+  },
+  "omnireduce_rdma": {
+    "passed": true,
+    "obj": 5.998136,
+    "norm_ms": 9.019785,
+    "wire_ratio": 0.386502,
+    "rnr_events": 158,
+    "tx_full": 64,
+    "rnr_ms": 318.413,
+    "tx_stall_ms": 47.669
+  },
+  "e7_standard_opt": {
+    "passed": true,
+    "obj": 36.348598,
+    "norm_ms": 55.818016,
+    "wire_ratio": 0.191108,
+    "rnr_events": 494,
+    "tx_full": 0,
+    "rnr_ms": 1948.128,
+    "tx_stall_ms": 0.0
+  },
+  "e7_cpu_aware_opt": {
+    "passed": true,
+    "obj": 2.755122,
+    "norm_ms": 3.992975,
+    "wire_ratio": 0.456253,
+    "rnr_events": 732,
+    "tx_full": 0,
+    "rnr_ms": 1540.15,
+    "tx_stall_ms": 0.0
+  },
+  "e7_hca_aware_fp": {
+    "passed": true,
+    "obj": 10.985686,
+    "norm_ms": 16.722713,
+    "wire_ratio": 0.331206,
+    "rnr_events": 0,
+    "tx_full": 0,
+    "rnr_ms": 0.0,
+    "tx_stall_ms": 0.0
+  },
+  "e7_hca_aware_opt": {
+    "passed": true,
+    "obj": 3.002412,
+    "norm_ms": 4.370536,
+    "wire_ratio": 0.461611,
+    "rnr_events": 0,
+    "tx_full": 0,
+    "rnr_ms": 0.0,
+    "tx_stall_ms": 0.0
+  }
+}

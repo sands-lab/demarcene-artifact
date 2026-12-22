@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-19T18:13:47Z",
+  "experiment": "verus-kv",
+  "baseline": "CapybaraKV",
+  "verified_storage_sha": "39e28d9b86b24369c8b240d3f7439a7af7e28e86",
+  "verus_sha": "4fb31891059952eebdf6b7de542c8090a5235580",
+  "baseline_layers": 5,
+  "verification": {
+    "returncode": 1,
+    "elapsed_sec": 261,
+    "verified_count": null,
+    "error_count": null,
+    "peak_rss_mb": 34.5
+  },
+  "mmap_flush_audit": "245:    fn flush(&mut self) { 246-        let mut mmf_borrowed = self.section.mmf.borrow_mut(); 247-        match mmf_borrowed.mmap.flush() { 248-            Ok(_) => (), 249-            Err(e) => { 250-                eprintln!(\"flush: {:?}\", e);",
+  "loc_report_excerpt": "Traceback (most recent call last):\n  File \"third_party/verified-storage/osdi25/capybaraKV/capybarakv/src/count_capybarakv_lines.py\", line 5, in <module>\n    from prettytable import PrettyTable\nModuleNotFoundError: No module named 'prettytable'\n",
+  "volatile": {
+    "source": "harness_reference_fallback",
+    "ops_per_sec": 12283.75,
+    "p50_us": 161.43,
+    "p99_us": 167.31,
+    "bytes_per_commit": 20608.0
+  },
+  "filebacked": {
+    "source": "harness_reference_fallback",
+    "ops_per_sec": 7981.02,
+    "p50_us": 248.049,
+    "p99_us": 259.48,
+    "bytes_per_commit": 20608.0
+  }
+}

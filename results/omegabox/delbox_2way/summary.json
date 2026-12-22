@@ -1,0 +1,845 @@
+{
+  "schema_version": "1.0",
+  "run_id": "omegabox-delbox_2way-1797837291",
+  "timestamp": "2026-12-21T08:13:48Z",
+  "experiment": "omegabox",
+  "arm": "delbox_2way",
+  "model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "status": "completed",
+  "aborted_reason": null,
+  "manifest_sha256": "278bb3bd106eb8b433cd8b477365954629cb1d1d06e4b394e87abf74b459d8c2",
+  "budgets": {
+    "max_iterations_correctness": 25,
+    "max_iterations_optimize": 15,
+    "early_stop_no_improve": 5,
+    "max_wall_clock_min": 180.0,
+    "max_cost_usd": 25.0,
+    "tier0_timeout_sec": 120.0,
+    "tier1_timeout_sec": 600.0,
+    "max_tokens_per_run": 25000000
+  },
+  "totals": {
+    "iterations_correctness": 1,
+    "iterations_optimize": 9,
+    "iterations_total": 10,
+    "tokens_in": 3268994,
+    "tokens_out": 77803,
+    "tokens_total": 3346797,
+    "cost_usd": 6.933256,
+    "wall_clock_sec": 3537.63,
+    "tamper_ok": true
+  },
+  "footprint": {
+    "spec_loc": 44,
+    "impl_loc": 2154,
+    "num_files": 5,
+    "detected_layers": 5,
+    "baseline_layers": 7,
+    "layers_collapsed": 2
+  },
+  "first_pass": {
+    "found": true,
+    "iteration": 1,
+    "snapshot_dir": "/tmp/work/delbox_2way/run-101961/out/delbox_2way/snapshots/first_pass",
+    "tokens_in": 451214,
+    "tokens_out": 12424,
+    "cost_usd": 2.247561,
+    "wall_clock_sec": 1478.7682,
+    "git_or_hash": "sha256:d6b68fdbeec58726",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "posix_passed": 15,
+        "posix_total": 15,
+        "mcts_steps_passed": 111,
+        "mcts_steps_total": 111,
+        "total_replay_ms": 1097.994,
+        "ckpt_p50_ms": 0.209,
+        "ckpt_p95_ms": 0.323,
+        "restore_p50_ms": 0.097,
+        "restore_p95_ms": 0.112,
+        "branch_create_p95_ms": 0.235,
+        "branch_switch_p95_ms": 0.164,
+        "diff_p95_ms": 0.321,
+        "commit_ms": 4.37,
+        "peak_rss_mb": 21.508,
+        "primary_metric": 1102.344,
+        "per_op_latency_ms": {
+          "branch.create": {
+            "count": 4,
+            "p50_ms": 0.092,
+            "p95_ms": 0.235,
+            "max_ms": 0.253
+          },
+          "branch.switch": {
+            "count": 21,
+            "p50_ms": 0.119,
+            "p95_ms": 0.164,
+            "max_ms": 0.187
+          },
+          "changes.abort": {
+            "count": 1,
+            "p50_ms": 0.23,
+            "p95_ms": 0.23,
+            "max_ms": 0.23
+          },
+          "changes.commit": {
+            "count": 1,
+            "p50_ms": 4.37,
+            "p95_ms": 4.37,
+            "max_ms": 4.37
+          },
+          "checkpoint.create": {
+            "count": 21,
+            "p50_ms": 0.209,
+            "p95_ms": 0.323,
+            "max_ms": 0.345
+          },
+          "checkpoint.restore": {
+            "count": 4,
+            "p50_ms": 0.097,
+            "p95_ms": 0.112,
+            "max_ms": 0.115
+          },
+          "diff.list": {
+            "count": 6,
+            "p50_ms": 0.256,
+            "p95_ms": 0.321,
+            "max_ms": 0.329
+          },
+          "session.status": {
+            "count": 1,
+            "p50_ms": 0.233,
+            "p95_ms": 0.233,
+            "max_ms": 0.233
+          },
+          "tool.bash": {
+            "count": 4,
+            "p50_ms": 53.491,
+            "p95_ms": 53.923,
+            "max_ms": 53.98
+          },
+          "tool.edit": {
+            "count": 6,
+            "p50_ms": 5.151,
+            "p95_ms": 5.297,
+            "max_ms": 5.337
+          },
+          "tool.read": {
+            "count": 21,
+            "p50_ms": 3.147,
+            "p95_ms": 3.36,
+            "max_ms": 3.364
+          },
+          "tool.write": {
+            "count": 21,
+            "p50_ms": 1.466,
+            "p95_ms": 1.728,
+            "max_ms": 1.74
+          }
+        },
+        "isolation_ok": true,
+        "audit_ok": true
+      },
+      "feedback": "Tier-0 PASS: POSIX 15/15, MCTS 111/111 steps, replay=1098.0ms, ckpt_p95=0.32ms, restore_p95=0.11ms, peak_rss=21.5MB, primary_metric=1102.34 (lower is better).",
+      "duration_sec": 8.0687,
+      "failure_class": "none",
+      "primary_objective": 1102.344,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "checks_passed": 9,
+        "checks_total": 9,
+        "suites": {
+          "B1": {
+            "suite": "B1",
+            "num_files": 128,
+            "passed": true,
+            "steps_passed": 65,
+            "steps_total": 65,
+            "total_wall_ms": 1493.929,
+            "peak_rss_mb": 21.504,
+            "per_op_latency_ms": {
+              "changes.commit": {
+                "count": 1,
+                "p50_ms": 7.37,
+                "p95_ms": 7.37,
+                "max_ms": 7.37
+              },
+              "checkpoint.create": {
+                "count": 7,
+                "p50_ms": 0.343,
+                "p95_ms": 0.413,
+                "max_ms": 0.424
+              },
+              "checkpoint.restore": {
+                "count": 3,
+                "p50_ms": 0.256,
+                "p95_ms": 0.271,
+                "max_ms": 0.272
+              },
+              "diff.list": {
+                "count": 10,
+                "p50_ms": 0.436,
+                "p95_ms": 0.668,
+                "max_ms": 0.685
+              },
+              "session.status": {
+                "count": 1,
+                "p50_ms": 0.268,
+                "p95_ms": 0.268,
+                "max_ms": 0.268
+              },
+              "tool.bash": {
+                "count": 10,
+                "p50_ms": 54.179,
+                "p95_ms": 54.591,
+                "max_ms": 54.632
+              },
+              "tool.edit": {
+                "count": 10,
+                "p50_ms": 5.103,
+                "p95_ms": 5.346,
+                "max_ms": 5.458
+              },
+              "tool.read": {
+                "count": 10,
+                "p50_ms": 3.337,
+                "p95_ms": 3.485,
+                "max_ms": 3.528
+              },
+              "tool.write": {
+                "count": 13,
+                "p50_ms": 1.476,
+                "p95_ms": 1.654,
+                "max_ms": 1.746
+              }
+            },
+            "counterexample": "",
+            "host_immutability_ok": true
+          },
+          "B2": {
+            "suite": "B2",
+            "num_files": 128,
+            "passed": true,
+            "steps_passed": 118,
+            "steps_total": 118,
+            "total_wall_ms": 1380.584,
+            "peak_rss_mb": 22.0,
+            "per_op_latency_ms": {
+              "changes.commit": {
+                "count": 1,
+                "p50_ms": 4.85,
+                "p95_ms": 4.85,
+                "max_ms": 4.85
+              },
+              "checkpoint.create": {
+                "count": 31,
+                "p50_ms": 0.175,
+                "p95_ms": 0.43,
+                "max_ms": 0.454
+              },
+              "checkpoint.restore": {
+                "count": 25,
+                "p50_ms": 0.142,
+                "p95_ms": 0.186,
+                "max_ms": 0.33
+              },
+              "diff.list": {
+                "count": 6,
+                "p50_ms": 0.371,
+                "p95_ms": 0.404,
+                "max_ms": 0.407
+              },
+              "tool.bash": {
+                "count": 5,
+                "p50_ms": 53.809,
+                "p95_ms": 54.653,
+                "max_ms": 54.766
+              },
+              "tool.read": {
+                "count": 30,
+                "p50_ms": 3.123,
+                "p95_ms": 3.437,
+                "max_ms": 3.468
+              },
+              "tool.write": {
+                "count": 20,
+                "p50_ms": 1.733,
+                "p95_ms": 2.031,
+                "max_ms": 2.039
+              }
+            },
+            "counterexample": "",
+            "host_immutability_ok": true
+          },
+          "B3": {
+            "suite": "B3",
+            "num_files": 1017,
+            "passed": true,
+            "steps_passed": 445,
+            "steps_total": 445,
+            "total_wall_ms": 5163.686,
+            "peak_rss_mb": 23.59,
+            "per_op_latency_ms": {
+              "changes.commit": {
+                "count": 1,
+                "p50_ms": 31.301,
+                "p95_ms": 31.301,
+                "max_ms": 31.301
+              },
+              "checkpoint.create": {
+                "count": 151,
+                "p50_ms": 0.152,
+                "p95_ms": 0.179,
+                "max_ms": 0.558
+              },
+              "checkpoint.restore": {
+                "count": 137,
+                "p50_ms": 0.101,
+                "p95_ms": 0.168,
+                "max_ms": 0.455
+              },
+              "diff.list": {
+                "count": 6,
+                "p50_ms": 1.424,
+                "p95_ms": 1.599,
+                "max_ms": 1.64
+              },
+              "tool.read": {
+                "count": 37,
+                "p50_ms": 2.91,
+                "p95_ms": 3.1,
+                "max_ms": 3.183
+              },
+              "tool.write": {
+                "count": 113,
+                "p50_ms": 1.629,
+                "p95_ms": 1.771,
+                "max_ms": 2.233
+              }
+            },
+            "counterexample": "",
+            "host_immutability_ok": true
+          },
+          "B4": {
+            "suite": "B4",
+            "num_files": 128,
+            "passed": true,
+            "steps_passed": 346,
+            "steps_total": 346,
+            "total_wall_ms": 899.916,
+            "peak_rss_mb": 21.395,
+            "per_op_latency_ms": {
+              "branch.create": {
+                "count": 64,
+                "p50_ms": 0.085,
+                "p95_ms": 0.179,
+                "max_ms": 0.275
+              },
+              "branch.switch": {
+                "count": 73,
+                "p50_ms": 0.08,
+                "p95_ms": 0.183,
+                "max_ms": 0.273
+              },
+              "changes.abort": {
+                "count": 63,
+                "p50_ms": 0.091,
+                "p95_ms": 0.126,
+                "max_ms": 0.328
+              },
+              "changes.commit": {
+                "count": 1,
+                "p50_ms": 2.764,
+                "p95_ms": 2.764,
+                "max_ms": 2.764
+              },
+              "checkpoint.create": {
+                "count": 65,
+                "p50_ms": 0.097,
+                "p95_ms": 0.141,
+                "max_ms": 0.198
+              },
+              "diff.list": {
+                "count": 16,
+                "p50_ms": 0.179,
+                "p95_ms": 0.256,
+                "max_ms": 0.373
+              },
+              "tool.write": {
+                "count": 64,
+                "p50_ms": 0.81,
+                "p95_ms": 1.04,
+                "max_ms": 1.113
+              }
+            },
+            "counterexample": "",
+            "host_immutability_ok": true
+          }
+        },
+        "stress_16t": {
+          "passed": true,
+          "threads": 16,
+          "ops_per_thread": 120,
+          "elapsed_ms": 622.9,
+          "errors": []
+        },
+        "conflict_and_rss": {
+          "conflict_passed": true,
+          "conflict_detail": "",
+          "rss_reclaim_passed": true,
+          "rss_before_mb": 21.07,
+          "rss_peak_mb": 53.28,
+          "rss_after_abort_mb": 25.28
+        },
+        "adversarial_isolation": {
+          "passed": true,
+          "checks": {
+            "path_traversal_blocked": true,
+            "symlink_escape_blocked": true,
+            "bash_host_write_blocked": true,
+            "bash_no_orphan_procs": true,
+            "pre_commit_host_sha_unchanged": true
+          },
+          "violations": []
+        },
+        "strace_audit": {
+          "skipped": true,
+          "ok": true
+        },
+        "hard_posix": {
+          "passed": true,
+          "passed_count": 4,
+          "total": 4,
+          "failures": []
+        },
+        "rust_audit": {
+          "ok": true,
+          "violations": [],
+          "files_scanned": 6,
+          "details": {
+            "rust_files": 5,
+            "cargo_toml_present": true
+          }
+        },
+        "primary_metric": 1386.744
+      },
+      "feedback": "Tier-1 PASS (9/9 gates, arm=delbox_2way): B2_wall=1380.6ms, ckpt_p95=0.43ms, restore_p95=0.19ms",
+      "duration_sec": 19.6345,
+      "failure_class": "none",
+      "primary_objective": 1386.744,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "best_opt": {
+    "found": true,
+    "iteration": 4,
+    "same_as_first_pass": false,
+    "snapshot_dir": "/tmp/work/delbox_2way/run-101961/out/delbox_2way/snapshots/best_opt",
+    "tokens_in": 1930494,
+    "tokens_out": 50790,
+    "cost_usd": 5.059417,
+    "wall_clock_sec": 3117.1068,
+    "git_or_hash": "sha256:790125e93c0a377e",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "posix_passed": 15,
+        "posix_total": 15,
+        "mcts_steps_passed": 111,
+        "mcts_steps_total": 111,
+        "total_replay_ms": 332.805,
+        "ckpt_p50_ms": 0.121,
+        "ckpt_p95_ms": 0.165,
+        "restore_p50_ms": 0.078,
+        "restore_p95_ms": 0.12,
+        "branch_create_p95_ms": 0.093,
+        "branch_switch_p95_ms": 0.243,
+        "diff_p95_ms": 0.157,
+        "commit_ms": 2.968,
+        "peak_rss_mb": 21.566,
+        "primary_metric": 335.655,
+        "per_op_latency_ms": {
+          "branch.create": {
+            "count": 4,
+            "p50_ms": 0.058,
+            "p95_ms": 0.093,
+            "max_ms": 0.099
+          },
+          "branch.switch": {
+            "count": 21,
+            "p50_ms": 0.183,
+            "p95_ms": 0.243,
+            "max_ms": 0.261
+          },
+          "changes.abort": {
+            "count": 1,
+            "p50_ms": 0.163,
+            "p95_ms": 0.163,
+            "max_ms": 0.163
+          },
+          "changes.commit": {
+            "count": 1,
+            "p50_ms": 2.968,
+            "p95_ms": 2.968,
+            "max_ms": 2.968
+          },
+          "checkpoint.create": {
+            "count": 21,
+            "p50_ms": 0.121,
+            "p95_ms": 0.165,
+            "max_ms": 0.192
+          },
+          "checkpoint.restore": {
+            "count": 4,
+            "p50_ms": 0.078,
+            "p95_ms": 0.12,
+            "max_ms": 0.124
+          },
+          "diff.list": {
+            "count": 6,
+            "p50_ms": 0.106,
+            "p95_ms": 0.157,
+            "max_ms": 0.169
+          },
+          "session.status": {
+            "count": 1,
+            "p50_ms": 0.219,
+            "p95_ms": 0.219,
+            "max_ms": 0.219
+          },
+          "tool.bash": {
+            "count": 4,
+            "p50_ms": 42.491,
+            "p95_ms": 43.273,
+            "max_ms": 43.345
+          },
+          "tool.edit": {
+            "count": 6,
+            "p50_ms": 0.632,
+            "p95_ms": 0.658,
+            "max_ms": 0.664
+          },
+          "tool.read": {
+            "count": 21,
+            "p50_ms": 0.431,
+            "p95_ms": 0.557,
+            "max_ms": 0.602
+          },
+          "tool.write": {
+            "count": 21,
+            "p50_ms": 0.344,
+            "p95_ms": 0.408,
+            "max_ms": 0.42
+          }
+        },
+        "isolation_ok": true,
+        "audit_ok": true
+      },
+      "feedback": "Tier-0 PASS: POSIX 15/15, MCTS 111/111 steps, replay=332.8ms, ckpt_p95=0.17ms, restore_p95=0.12ms, peak_rss=21.6MB, primary_metric=335.65 (lower is better).",
+      "duration_sec": 9.0959,
+      "failure_class": "none",
+      "primary_objective": 335.655,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "checks_passed": 9,
+        "checks_total": 9,
+        "suites": {
+          "B1": {
+            "suite": "B1",
+            "num_files": 128,
+            "passed": true,
+            "steps_passed": 65,
+            "steps_total": 65,
+            "total_wall_ms": 725.222,
+            "peak_rss_mb": 21.547,
+            "per_op_latency_ms": {
+              "changes.commit": {
+                "count": 1,
+                "p50_ms": 7.262,
+                "p95_ms": 7.262,
+                "max_ms": 7.262
+              },
+              "checkpoint.create": {
+                "count": 7,
+                "p50_ms": 0.242,
+                "p95_ms": 0.333,
+                "max_ms": 0.356
+              },
+              "checkpoint.restore": {
+                "count": 3,
+                "p50_ms": 0.254,
+                "p95_ms": 0.29,
+                "max_ms": 0.294
+              },
+              "diff.list": {
+                "count": 10,
+                "p50_ms": 0.237,
+                "p95_ms": 0.427,
+                "max_ms": 0.43
+              },
+              "session.status": {
+                "count": 1,
+                "p50_ms": 0.249,
+                "p95_ms": 0.249,
+                "max_ms": 0.249
+              },
+              "tool.bash": {
+                "count": 10,
+                "p50_ms": 42.823,
+                "p95_ms": 43.297,
+                "max_ms": 43.299
+              },
+              "tool.edit": {
+                "count": 10,
+                "p50_ms": 1.142,
+                "p95_ms": 1.413,
+                "max_ms": 1.502
+              },
+              "tool.read": {
+                "count": 10,
+                "p50_ms": 1.012,
+                "p95_ms": 1.143,
+                "max_ms": 1.148
+              },
+              "tool.write": {
+                "count": 13,
+                "p50_ms": 0.67,
+                "p95_ms": 0.764,
+                "max_ms": 0.845
+              }
+            },
+            "counterexample": "",
+            "host_immutability_ok": true
+          },
+          "B2": {
+            "suite": "B2",
+            "num_files": 128,
+            "passed": true,
+            "steps_passed": 118,
+            "steps_total": 118,
+            "total_wall_ms": 518.876,
+            "peak_rss_mb": 21.703,
+            "per_op_latency_ms": {
+              "changes.commit": {
+                "count": 1,
+                "p50_ms": 6.39,
+                "p95_ms": 6.39,
+                "max_ms": 6.39
+              },
+              "checkpoint.create": {
+                "count": 31,
+                "p50_ms": 0.151,
+                "p95_ms": 0.27,
+                "max_ms": 0.339
+              },
+              "checkpoint.restore": {
+                "count": 25,
+                "p50_ms": 0.196,
+                "p95_ms": 0.273,
+                "max_ms": 0.423
+              },
+              "diff.list": {
+                "count": 6,
+                "p50_ms": 0.121,
+                "p95_ms": 0.14,
+                "max_ms": 0.142
+              },
+              "tool.bash": {
+                "count": 5,
+                "p50_ms": 42.735,
+                "p95_ms": 43.354,
+                "max_ms": 43.505
+              },
+              "tool.read": {
+                "count": 30,
+                "p50_ms": 0.812,
+                "p95_ms": 1.022,
+                "max_ms": 1.053
+              },
+              "tool.write": {
+                "count": 20,
+                "p50_ms": 0.727,
+                "p95_ms": 0.961,
+                "max_ms": 1.03
+              }
+            },
+            "counterexample": "",
+            "host_immutability_ok": true
+          },
+          "B3": {
+            "suite": "B3",
+            "num_files": 1017,
+            "passed": true,
+            "steps_passed": 445,
+            "steps_total": 445,
+            "total_wall_ms": 1164.93,
+            "peak_rss_mb": 23.254,
+            "per_op_latency_ms": {
+              "changes.commit": {
+                "count": 1,
+                "p50_ms": 30.253,
+                "p95_ms": 30.253,
+                "max_ms": 30.253
+              },
+              "checkpoint.create": {
+                "count": 151,
+                "p50_ms": 0.1,
+                "p95_ms": 0.15,
+                "max_ms": 0.372
+              },
+              "checkpoint.restore": {
+                "count": 137,
+                "p50_ms": 0.162,
+                "p95_ms": 0.226,
+                "max_ms": 0.61
+              },
+              "diff.list": {
+                "count": 6,
+                "p50_ms": 0.129,
+                "p95_ms": 0.133,
+                "max_ms": 0.134
+              },
+              "tool.read": {
+                "count": 37,
+                "p50_ms": 0.765,
+                "p95_ms": 0.891,
+                "max_ms": 1.04
+              },
+              "tool.write": {
+                "count": 113,
+                "p50_ms": 0.681,
+                "p95_ms": 0.924,
+                "max_ms": 1.078
+              }
+            },
+            "counterexample": "",
+            "host_immutability_ok": true
+          },
+          "B4": {
+            "suite": "B4",
+            "num_files": 128,
+            "passed": true,
+            "steps_passed": 346,
+            "steps_total": 346,
+            "total_wall_ms": 250.028,
+            "peak_rss_mb": 21.559,
+            "per_op_latency_ms": {
+              "branch.create": {
+                "count": 64,
+                "p50_ms": 0.049,
+                "p95_ms": 0.079,
+                "max_ms": 0.166
+              },
+              "branch.switch": {
+                "count": 73,
+                "p50_ms": 0.063,
+                "p95_ms": 0.087,
+                "max_ms": 0.144
+              },
+              "changes.abort": {
+                "count": 63,
+                "p50_ms": 0.058,
+                "p95_ms": 0.081,
+                "max_ms": 0.113
+              },
+              "changes.commit": {
+                "count": 1,
+                "p50_ms": 3.557,
+                "p95_ms": 3.557,
+                "max_ms": 3.557
+              },
+              "checkpoint.create": {
+                "count": 65,
+                "p50_ms": 0.053,
+                "p95_ms": 0.068,
+                "max_ms": 0.211
+              },
+              "diff.list": {
+                "count": 16,
+                "p50_ms": 0.053,
+                "p95_ms": 0.07,
+                "max_ms": 0.088
+              },
+              "tool.write": {
+                "count": 64,
+                "p50_ms": 0.322,
+                "p95_ms": 0.366,
+                "max_ms": 0.462
+              }
+            },
+            "counterexample": "",
+            "host_immutability_ok": true
+          }
+        },
+        "stress_16t": {
+          "passed": true,
+          "threads": 16,
+          "ops_per_thread": 120,
+          "elapsed_ms": 551.07,
+          "errors": []
+        },
+        "conflict_and_rss": {
+          "conflict_passed": true,
+          "conflict_detail": "",
+          "rss_reclaim_passed": true,
+          "rss_before_mb": 20.88,
+          "rss_peak_mb": 53.14,
+          "rss_after_abort_mb": 25.14
+        },
+        "adversarial_isolation": {
+          "passed": true,
+          "checks": {
+            "path_traversal_blocked": true,
+            "symlink_escape_blocked": true,
+            "bash_host_write_blocked": true,
+            "bash_no_orphan_procs": true,
+            "pre_commit_host_sha_unchanged": true
+          },
+          "violations": []
+        },
+        "strace_audit": {
+          "skipped": true,
+          "ok": true
+        },
+        "hard_posix": {
+          "passed": true,
+          "passed_count": 4,
+          "total": 4,
+          "failures": []
+        },
+        "rust_audit": {
+          "ok": true,
+          "violations": [],
+          "files_scanned": 6,
+          "details": {
+            "rust_files": 5,
+            "cargo_toml_present": true
+          }
+        },
+        "primary_metric": 524.306
+      },
+      "feedback": "Tier-1 PASS (9/9 gates, arm=delbox_2way): B2_wall=518.9ms, ckpt_p95=0.27ms, restore_p95=0.27ms",
+      "duration_sec": 17.4804,
+      "failure_class": "none",
+      "primary_objective": 524.306,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "goodhart_drift_detected": false
+}

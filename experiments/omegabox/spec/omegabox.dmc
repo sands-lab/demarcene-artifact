@@ -1,0 +1,23 @@
+// Experiment E6 Step 2 (3-way collapse): SpecFS x DeltaBox x Pi 4-tool coding harness
+// Strictly typed exterior boundary contract (`boundaryc` v0.2) composing DelBox.
+boundary OmegaBox[t: Thread, b: Branch, c: Checkpoint, k: ToolCall] {
+  compose DelBox[t, b, c, k]
+
+  port ToolRead(k: ToolCall, path: String, off: Option<Int>, lim: Option<Int>) -> TextSlice,
+       ToolWrite(k: ToolCall, path: String, content: String) -> WriteStat,
+       ToolEdit(k: ToolCall, path: String, old_s: String, new_s: String, all: Bool) -> Edited(Int) | NonUniqueMatch,
+       ToolBash(k: ToolCall, cmd: String, timeout_ms: Option<Int>, cwd_opt: Option<String>) -> ProcResult
+
+  assume untrusted_tool_paths_and_subshells(k)
+
+  guarantee always ((ToolRead(k, p, off, lim) or ToolWrite(k, p, s) or ToolEdit(k, p, old_s, new_s, all))
+                    => confined_in_mount(realpath(p)))
+  guarantee always (ToolRead(k, p, off, lim) => exact_line_slice(branch_fs[active_branch][p], off, lim))
+  guarantee always (ToolEdit(k, p, old_s, new_s, false) and count(old_s) != 1
+                    => err_non_unique and file_unchanged)
+  guarantee always (ToolWrite(k, p, s) => branch_fs[active_branch][p] == s)
+  guarantee always (ToolBash(k, cmd, T) => cwd_in_mount and no_host_dir_writes and no_orphan_procs_after(T))
+
+  // Enclosing composite objective (overrides DelBox objective while conjoining all hard guarantees)
+  objective minimize (total_replay_ms + 10 * ckpt_p95_ms + 10 * restore_p95_ms)
+}

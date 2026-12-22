@@ -1,0 +1,9 @@
+[package]
+name = "runner_bin"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+perimeter = { path = "../perimeter" }
+baselines = { path = "../baselines" }
+candidate = { path = "../candidate" }

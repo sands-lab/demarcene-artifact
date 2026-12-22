@@ -1,0 +1,32 @@
+// Experiment E5 B1: Single-Domain Survivable Data Plane
+// Strictly typed exterior boundary contract (`boundaryc` v0.2).
+boundary SurvivableDataPlane[s: Switch, e: Link, d: Dest] {
+  port Send(s: Switch, d: Dest, pkt: Packet),
+       Deliver(d: Dest, pkt: Packet),
+       OnLinkState(s: Switch, port: Int, up: Bool),
+       OnPolicyDAG(s: Switch, d: Dest, next_hops: List<Int>)
+
+  state phys_up[e]: Bool,
+        switch_up[s]: Bool,
+        delivered[d]: List<Packet>
+
+  assume (phys_connected(s, d) => arbitrary_link_and_switch_fail(e, s))
+  assume async_bounded_fifo_links(e) and local_neighbor_detector(s)
+  assume clean_initial_policy_dag(d) and bounded_switch_memory(s)
+  assume in_band_only_no_shared_globals
+
+  guarantee always (
+    Send(s, d, pkt) and phys_connected(s, d) and !phys_dropped(pkt)
+    => eventually_T_dp (Deliver(d, pkt) and exact_payload_integrity(d, pkt))
+  )
+  guarantee always (
+    quiescent_after(t) and phys_connected_all(d)
+    => eventually_T_stab loop_free_forwarding(d)
+  )
+  guarantee always (
+    OnPolicyDAG(s, d, next_hops) and valid_target_dag(d)
+    => !breaks_connectivity(d) and complies_with_policy_dag(d)
+  )
+
+  objective minimize (post_failure_stretch, max_switch_state_bytes, control_overhead_ratio)
+}

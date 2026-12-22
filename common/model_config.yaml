@@ -1,0 +1,89 @@
+# Unified LLM backend and budget configuration for all what-lives experiments (E1-E4).
+# Override primary Claude CLI model cleanly via env: WHATLIVES_CLAUDE_MODEL=<alias>
+# Override active backend via env: WHATLIVES_BACKEND=<claude-cli|gemini-neon|mock>
+
+schema_version: "1.0"
+primary_backend: "claude-cli"
+
+backends:
+  claude-cli:
+    type: "claude-cli"
+    command: "claude"
+    model_id: "claude-opus-5-5"
+    model_env_override: "WHATLIVES_CLAUDE_MODEL"
+    output_format: "json"
+    permission_mode: "acceptEdits"
+    disallowed_tools: "Bash,WebFetch,WebSearch,Monitor"
+    no_session_persistence: true
+    max_turns_per_iteration: 12
+    turn_timeout_sec: 900
+    retry_attempts: 4
+    retry_backoff_sec: 15
+    # Fallback USD estimates per 1M tokens if CLI response omits total_cost_usd.
+    price_per_mtok_in: 15.0
+    price_per_mtok_out: 75.0
+
+  gemini-neon:
+    type: "gemini-neon"
+    # Secondary backend stub: supports either `agy` CLI or OpenAI/Anthropic-compatible proxy.
+    transport: "proxy"  # "agy" | "proxy"
+    command: "agy"
+    model_id: "gemini-neon"
+    model_env_override: "WHATLIVES_GEMINI_MODEL"
+    base_url_env: "WHATLIVES_GEMINI_BASE_URL"
+    api_key_env: "WHATLIVES_GEMINI_API_KEY"
+    turn_timeout_sec: 600
+    retry_attempts: 2
+    retry_backoff_sec: 5
+    price_per_mtok_in: 10.0
+    price_per_mtok_out: 40.0
+
+  mock:
+    type: "mock"
+    model_id: "mock-deterministic-v1"
+    turn_timeout_sec: 30
+    price_per_mtok_in: 0.0
+    price_per_mtok_out: 0.0
+
+# Unified default synthesis budgets across E1-E4.
+budgets:
+  max_iterations_correctness: 25
+  max_iterations_optimize: 15
+  early_stop_no_improve: 5
+  max_wall_clock_min: 180
+  max_cost_usd: 25.0
+  tier0_timeout_sec: 120
+  tier1_timeout_sec: 600
+  # Note: Claude CLI `tokens_in` includes prompt-cache reads (~250K/turn at 0.1x price);
+  # keep generous token ceiling so `max_cost_usd` and iteration caps govern the real budget.
+  max_tokens_per_run: 25000000
+
+# Optional per-experiment (or "<experiment>:<arm>") budget overrides.
+# Values omitted here inherit directly from `budgets` above.
+overrides:
+  specfs:
+    tier0_timeout_sec: 120
+    tier1_timeout_sec: 900
+  verus-kv:
+    tier0_timeout_sec: 180
+    tier1_timeout_sec: 900
+  "verus-kv:arm_b0":
+    # Formal Verus/SMT proof synthesis allows higher iteration & proof budget;
+    # cap per-turn reasoning effort to low so Turn 1 emits a draft within 2-3 min
+    # and iterates rapidly against real Verus SMT diagnostics (up to 45 iters).
+    effort: "low"
+    max_iterations_correctness: 45
+    max_iterations_optimize: 15
+    max_wall_clock_min: 240
+    max_cost_usd: 40.0
+    tier0_timeout_sec: 300
+    max_tokens_per_run: 50000000
+  maelstrom-kv:
+    tier0_timeout_sec: 150
+    tier1_timeout_sec: 900
+  cocoon:
+    tier0_timeout_sec: 120
+    tier1_timeout_sec: 600
+  net-compose:
+    tier0_timeout_sec: 120
+    tier1_timeout_sec: 600

@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0",
+  "baseline": "cocoon_layered_ref",
+  "refinement_layers": {
+    "EnterpriseNet": 4,
+    "FaultTolerantDC": 2
+  },
+  "published_reference": {
+    "table1": {
+      "enterprise_purdue": {
+        "total_loc": 342,
+        "s0_loc": 50,
+        "refinement_layers": 4,
+        "compositional_verify_sec": 16.0,
+        "monolithic_verify_sec": ">3600 (timeout)"
+      },
+      "f10_datacenter": {
+        "total_loc": 262,
+        "s0_loc": 52,
+        "refinement_layers": 2,
+        "compositional_verify_sec": 19.0,
+        "monolithic_verify_sec": 57.0
+      },
+      "b4_wan_stretch": {
+        "total_loc": 305,
+        "s0_loc": 18,
+        "refinement_layers": 6,
+        "compositional_verify_sec": 10.0,
+        "monolithic_verify_sec": ">3600 (timeout)"
+      }
+    },
+    "table2_purdue": {
+      "2": {
+        "hosts": 8,
+        "switches": 11,
+        "openflow_rules": 830,
+        "cocoon_dynamic_sec": 19.0,
+        "hsa_snapshot_sec": 0.28
+      },
+      "5": {
+        "hosts": 17,
+        "switches": 23,
+        "openflow_rules": 3299,
+        "cocoon_dynamic_sec": 20.0,
+        "hsa_snapshot_sec": 3.97
+      },
+      "15": {
+        "hosts": 47,
+        "switches": 63,
+        "openflow_rules": 31462,
+        "cocoon_dynamic_sec": 40.0,
+        "hsa_snapshot_sec": 371.2
+      },
+      "25": {
+        "hosts": 77,
+        "switches": 103,
+        "openflow_rules": 89216,
+        "cocoon_dynamic_sec": 110.0,
+        "hsa_snapshot_sec": 3329.4
+      },
+      "40": {
+        "hosts": 122,
+        "switches": 163,
+        "openflow_rules": 212925,
+        "cocoon_dynamic_sec": 462.0,
+        "hsa_snapshot_sec": 20323.1
+      }
+    }
+  },
+  "parametric_verification": {
+    "EnterpriseNet": {
+      "mode": "certificate_witness_check",
+      "boundary": "EnterpriseNet",
+      "verified": true,
+      "solver": "z3_witness_check",
+      "parametric_verify_sec": 0.9571,
+      "witnesses_checked": 10,
+      "concrete_hops_verified": 28004,
+      "boogie_checked": false,
+      "boogie_passed": null,
+      "boogie_verify_sec": null,
+      "errors": []
+    },
+    "FaultTolerantDC": {
+      "mode": "certificate_witness_check",
+      "boundary": "FaultTolerantDC",
+      "verified": true,
+      "solver": "z3_witness_check",
+      "parametric_verify_sec": 0.047,
+      "witnesses_checked": 3,
+      "concrete_hops_verified": 5136,
+      "boogie_checked": false,
+      "boogie_passed": null,
+      "boogie_verify_sec": null,
+      "errors": []
+    }
+  },
+  "purdue": [
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 0.119,
+      "total_rules": 61,
+      "max_switch_rules": 19,
+      "max_tcam_utilization": 0.2969,
+      "max_stages": 3,
+      "avg_hops": 4.529,
+      "p99_hops": 7.0,
+      "pairs_checked": 42,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n2_seed102",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 2,
+      "num_hosts": 7,
+      "num_switches": 9,
+      "compile_time_sec": 0.0001
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 0.2256,
+      "total_rules": 105,
+      "max_switch_rules": 20,
+      "max_tcam_utilization": 0.3125,
+      "max_stages": 3,
+      "avg_hops": 4.755,
+      "p99_hops": 7.0,
+      "pairs_checked": 132,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n4_seed104",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 4,
+      "num_hosts": 12,
+      "num_switches": 13,
+      "compile_time_sec": 0.0002
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 0.4927,
+      "total_rules": 193,
+      "max_switch_rules": 19,
+      "max_tcam_utilization": 0.2639,
+      "max_stages": 3,
+      "avg_hops": 4.876,
+      "p99_hops": 7.0,
+      "pairs_checked": 462,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n8_seed108",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 8,
+      "num_hosts": 22,
+      "num_switches": 21,
+      "compile_time_sec": 0.0003
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 0.802,
+      "total_rules": 281,
+      "max_switch_rules": 21,
+      "max_tcam_utilization": 0.2283,
+      "max_stages": 3,
+      "avg_hops": 4.917,
+      "p99_hops": 7.0,
+      "pairs_checked": 992,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n12_seed112",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 12,
+      "num_hosts": 32,
+      "num_switches": 29,
+      "compile_time_sec": 0.0004
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 1.1519,
+      "total_rules": 369,
+      "max_switch_rules": 25,
+      "max_tcam_utilization": 0.1786,
+      "max_stages": 3,
+      "avg_hops": 4.938,
+      "p99_hops": 7.0,
+      "pairs_checked": 1722,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n16_seed116",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 16,
+      "num_hosts": 42,
+      "num_switches": 37,
+      "compile_time_sec": 0.0005
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 1.5466,
+      "total_rules": 457,
+      "max_switch_rules": 31,
+      "max_tcam_utilization": 0.1515,
+      "max_stages": 3,
+      "avg_hops": 4.95,
+      "p99_hops": 7.0,
+      "pairs_checked": 2652,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n20_seed120",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 20,
+      "num_hosts": 52,
+      "num_switches": 45,
+      "compile_time_sec": 0.0011
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 1.9843,
+      "total_rules": 545,
+      "max_switch_rules": 37,
+      "max_tcam_utilization": 0.1445,
+      "max_stages": 3,
+      "avg_hops": 4.958,
+      "p99_hops": 7.0,
+      "pairs_checked": 3782,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n24_seed124",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 24,
+      "num_hosts": 62,
+      "num_switches": 53,
+      "compile_time_sec": 0.0007
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 2.995,
+      "total_rules": 705,
+      "max_switch_rules": 49,
+      "max_tcam_utilization": 0.1531,
+      "max_stages": 3,
+      "avg_hops": 4.962,
+      "p99_hops": 7.0,
+      "pairs_checked": 6642,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n32_seed132",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 32,
+      "num_hosts": 82,
+      "num_switches": 69,
+      "compile_time_sec": 0.0008
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 3.5659,
+      "total_rules": 785,
+      "max_switch_rules": 55,
+      "max_tcam_utilization": 0.1562,
+      "max_stages": 3,
+      "avg_hops": 4.964,
+      "p99_hops": 5.0,
+      "pairs_checked": 8372,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n36_seed136",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 36,
+      "num_hosts": 92,
+      "num_switches": 77,
+      "compile_time_sec": 0.0011
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 4.1666,
+      "total_rules": 865,
+      "max_switch_rules": 61,
+      "max_tcam_utilization": 0.1589,
+      "max_stages": 3,
+      "avg_hops": 4.966,
+      "p99_hops": 5.0,
+      "pairs_checked": 10302,
+      "fault_scenarios_checked": 0,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "purdue_n40_seed140",
+        "boundary": "EnterpriseNet"
+      },
+      "n": 40,
+      "num_hosts": 102,
+      "num_switches": 85,
+      "compile_time_sec": 0.001
+    }
+  ],
+  "f10": [
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 0.76,
+      "total_rules": 168,
+      "max_switch_rules": 9,
+      "max_tcam_utilization": 0.1406,
+      "max_stages": 2,
+      "avg_hops": 4.826,
+      "p99_hops": 7.0,
+      "pairs_checked": 2856,
+      "fault_scenarios_checked": 52,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "dc_k4_seed204",
+        "boundary": "FaultTolerantDC"
+      },
+      "k": 4,
+      "num_hosts": 8,
+      "num_switches": 20,
+      "compile_time_sec": 0.0005
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 12.6559,
+      "total_rules": 828,
+      "max_switch_rules": 19,
+      "max_tcam_utilization": 0.1827,
+      "max_stages": 2,
+      "avg_hops": 4.801,
+      "p99_hops": 7.0,
+      "pairs_checked": 46512,
+      "fault_scenarios_checked": 153,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "dc_k6_seed206",
+        "boundary": "FaultTolerantDC"
+      },
+      "k": 6,
+      "num_hosts": 18,
+      "num_switches": 45,
+      "compile_time_sec": 0.0032
+    },
+    {
+      "passed": true,
+      "backend": "z3",
+      "verify_time_sec": 94.5508,
+      "total_rules": 2592,
+      "max_switch_rules": 33,
+      "max_tcam_utilization": 0.2062,
+      "max_stages": 2,
+      "avg_hops": 4.823,
+      "p99_hops": 5.0,
+      "pairs_checked": 332320,
+      "fault_scenarios_checked": 336,
+      "counterexamples": [],
+      "details": {
+        "topology_id": "dc_k8_seed208",
+        "boundary": "FaultTolerantDC"
+      },
+      "k": 8,
+      "num_hosts": 32,
+      "num_switches": 80,
+      "compile_time_sec": 0.011
+    }
+  ]
+}

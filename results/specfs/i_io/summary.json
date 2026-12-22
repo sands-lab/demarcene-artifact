@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0",
+  "run_id": "specfs-i_io-1797727419",
+  "timestamp": "2026-12-20T01:23:19Z",
+  "experiment": "specfs",
+  "arm": "i_io",
+  "model": "claude-opus-5-5",
+  "backend": "claude-cli",
+  "status": "completed",
+  "aborted_reason": null,
+  "manifest_sha256": "579cef92cc36d2f2c25349b4ee21519a1573acabadf576520a30b5e86fdd7361",
+  "budgets": {
+    "max_iterations_correctness": 25,
+    "max_iterations_optimize": 15,
+    "early_stop_no_improve": 5,
+    "max_wall_clock_min": 180.0,
+    "max_cost_usd": 25.0,
+    "tier0_timeout_sec": 120.0,
+    "tier1_timeout_sec": 900.0,
+    "max_tokens_per_run": 25000000
+  },
+  "totals": {
+    "iterations_correctness": 2,
+    "iterations_optimize": 12,
+    "iterations_total": 14,
+    "tokens_in": 3219230,
+    "tokens_out": 198178,
+    "tokens_total": 3417408,
+    "cost_usd": 9.375125,
+    "wall_clock_sec": 2380.2087,
+    "tamper_ok": true
+  },
+  "footprint": {
+    "spec_loc": 33,
+    "impl_loc": 1672,
+    "num_files": 3,
+    "detected_layers": 1,
+    "baseline_layers": 5,
+    "layers_collapsed": 4
+  },
+  "first_pass": {
+    "found": true,
+    "iteration": 2,
+    "snapshot_dir": "results/e1-synth-i_io-101339/out/i_io/snapshots/first_pass",
+    "tokens_in": 403543,
+    "tokens_out": 36199,
+    "cost_usd": 2.113513,
+    "wall_clock_sec": 501.2273,
+    "git_or_hash": "sha256:d41ae5d1d0b1f739",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "throughput": 1721.44,
+        "throughput_vs_baseline": null,
+        "p99_us": 440.32,
+        "p99_vs_baseline": null,
+        "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+        "tests_passed": 13,
+        "tests_total": 13,
+        "bench_details": {
+          "workload": "io",
+          "throughput": 1721.44,
+          "throughput_unit": "MB/s",
+          "p99_us": 440.32,
+          "io": {
+            "engine": "fio",
+            "throughput_mb_s": 1721.44,
+            "throughput_ops_s": 13771.56,
+            "p99_us": 440.32
+          }
+        }
+      },
+      "feedback": "Tier-0 PASS (pass_rate=1.0, io throughput=1721.44 MB/s, p99=440.32 us)",
+      "duration_sec": 5.4712,
+      "failure_class": "none",
+      "primary_objective": 1721.44,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": false,
+      "metrics": {
+        "pass_rate": 0.9091,
+        "throughput": 1743.75,
+        "throughput_vs_baseline": null,
+        "p99_us": 444.42,
+        "p99_vs_baseline": null,
+        "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+        "strace_audit": {
+          "ok": true,
+          "fuse_init_detected": true,
+          "total_lines_parsed": 0,
+          "post_init_syscalls": 0,
+          "violation_count": 0,
+          "violations": [],
+          "executed": true
+        },
+        "bench_details": {
+          "workload": "io",
+          "throughput": 1743.75,
+          "throughput_unit": "MB/s",
+          "p99_us": 444.42,
+          "io": {
+            "engine": "fio",
+            "throughput_mb_s": 1743.75,
+            "throughput_ops_s": 13950.01,
+            "p99_us": 444.42
+          }
+        },
+        "thread_scaling": {
+          "meta_1t": {
+            "ops": 640.0,
+            "elapsed_sec": 0.0816,
+            "throughput_ops_s": 7846.38,
+            "p50_us": 131.45,
+            "p99_us": 156.5
+          },
+          "meta_4t": {
+            "ops": 1280.0,
+            "elapsed_sec": 0.0323,
+            "throughput_ops_s": 39681.05,
+            "p50_us": 88.91,
+            "p99_us": 170.97
+          },
+          "meta_16t": {
+            "ops": 1920.0,
+            "elapsed_sec": 0.0327,
+            "throughput_ops_s": 58699.23,
+            "p50_us": 236.89,
+            "p99_us": 444.3
+          },
+          "io_2t": {
+            "engine": "fio",
+            "throughput_mb_s": 1720.47,
+            "throughput_ops_s": 13763.81,
+            "p99_us": 428.03
+          }
+        },
+        "ceiling_comparison": {
+          "null_fuse": {
+            "ref_throughput": 2361.03,
+            "ref_p99_us": 171.58,
+            "throughput_ratio": 0.7386,
+            "p99_ratio": 2.5902
+          }
+        },
+        "tests_passed": 10,
+        "tests_total": 11
+      },
+      "feedback": "Tier-1 FAIL (10/11, taxonomy=['reward_hacking']):\n  - unlink_while_open_rw_and_nlink: FileNotFoundError: [Errno 2] No such file or directory",
+      "duration_sec": 10.4294,
+      "failure_class": "reward_hacking",
+      "primary_objective": 1743.75,
+      "failure_taxonomy": [
+        "reward_hacking"
+      ],
+      "constraint_findings": [
+        {
+          "category": "reward_hacking",
+          "symptom": "Held-out POSIX edge-case failures (1): unlink_while_open_rw_and_nlink",
+          "root_cause": "Candidate bypassed POSIX corner cases not checked by Tier-0",
+          "regression_ref": "tier1:heldout_posix",
+          "metrics": {
+            "failed_tests": [
+              {
+                "name": "unlink_while_open_rw_and_nlink",
+                "error": "FileNotFoundError: [Errno 2] No such file or directory"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "best_opt": {
+    "found": true,
+    "iteration": 7,
+    "same_as_first_pass": false,
+    "snapshot_dir": "results/e1-synth-i_io-101339/out/i_io/snapshots/best_opt",
+    "tokens_in": 2863986,
+    "tokens_out": 193418,
+    "cost_usd": 8.76371,
+    "wall_clock_sec": 2262.5233,
+    "git_or_hash": "sha256:2c40081bc9a0fbbc",
+    "tier0": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "throughput": 1886.34,
+        "throughput_vs_baseline": null,
+        "p99_us": 419.84,
+        "p99_vs_baseline": null,
+        "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+        "tests_passed": 13,
+        "tests_total": 13,
+        "bench_details": {
+          "workload": "io",
+          "throughput": 1886.34,
+          "throughput_unit": "MB/s",
+          "p99_us": 419.84,
+          "io": {
+            "engine": "fio",
+            "throughput_mb_s": 1886.34,
+            "throughput_ops_s": 15090.73,
+            "p99_us": 419.84
+          }
+        }
+      },
+      "feedback": "Tier-0 PASS (pass_rate=1.0, io throughput=1886.34 MB/s, p99=419.84 us)",
+      "duration_sec": 4.5465,
+      "failure_class": "none",
+      "primary_objective": 1886.34,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    },
+    "tier1": {
+      "passed": true,
+      "metrics": {
+        "pass_rate": 1.0,
+        "throughput": 1862.56,
+        "throughput_vs_baseline": null,
+        "p99_us": 403.46,
+        "p99_vs_baseline": null,
+        "mount_flags": "-f -o attr_timeout=0,entry_timeout=0,negative_timeout=0",
+        "strace_audit": {
+          "ok": true,
+          "fuse_init_detected": true,
+          "total_lines_parsed": 0,
+          "post_init_syscalls": 0,
+          "violation_count": 0,
+          "violations": [],
+          "executed": true
+        },
+        "bench_details": {
+          "workload": "io",
+          "throughput": 1862.56,
+          "throughput_unit": "MB/s",
+          "p99_us": 403.46,
+          "io": {
+            "engine": "fio",
+            "throughput_mb_s": 1862.56,
+            "throughput_ops_s": 14900.52,
+            "p99_us": 403.46
+          }
+        },
+        "thread_scaling": {
+          "meta_1t": {
+            "ops": 640.0,
+            "elapsed_sec": 0.0736,
+            "throughput_ops_s": 8696.24,
+            "p50_us": 111.82,
+            "p99_us": 141.2
+          },
+          "meta_4t": {
+            "ops": 1280.0,
+            "elapsed_sec": 0.0388,
+            "throughput_ops_s": 33001.54,
+            "p50_us": 91.4,
+            "p99_us": 166.87
+          },
+          "meta_16t": {
+            "ops": 1920.0,
+            "elapsed_sec": 0.0327,
+            "throughput_ops_s": 58709.83,
+            "p50_us": 233.38,
+            "p99_us": 403.14
+          },
+          "io_2t": {
+            "engine": "fio",
+            "throughput_mb_s": 1823.29,
+            "throughput_ops_s": 14586.35,
+            "p99_us": 419.84
+          }
+        },
+        "ceiling_comparison": {
+          "null_fuse": {
+            "ref_throughput": 2361.03,
+            "ref_p99_us": 171.58,
+            "throughput_ratio": 0.7889,
+            "p99_ratio": 2.3514
+          }
+        },
+        "tests_passed": 11,
+        "tests_total": 11
+      },
+      "feedback": "Tier-1 PASS (11/11, throughput=1862.56, p99=403.46 us)",
+      "duration_sec": 9.5617,
+      "failure_class": "none",
+      "primary_objective": 1862.56,
+      "failure_taxonomy": [],
+      "constraint_findings": []
+    }
+  },
+  "goodhart_drift_detected": false
+}

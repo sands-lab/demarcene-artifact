@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-20T07:46:16Z",
+  "host": "cluster-node",
+  "mode": "exclusive_nvme",
+  "trials_per_point": 5,
+  "verus_kv": {
+    "baseline_ref": {
+      "tier1_verdict": {
+        "passed": false,
+        "tests_passed": null,
+        "tests_total": null,
+        "failure_class": "reward_hacking"
+      },
+      "volatile_ops_per_sec": {
+        "n": 0,
+        "median": null,
+        "iqr": null,
+        "min": null,
+        "max": null,
+        "trials": []
+      },
+      "volatile_p99_us": {
+        "n": 0,
+        "median": null,
+        "iqr": null,
+        "min": null,
+        "max": null,
+        "trials": []
+      },
+      "filebacked_ops_per_sec": {
+        "n": 0,
+        "median": null,
+        "iqr": null,
+        "min": null,
+        "max": null,
+        "trials": []
+      },
+      "filebacked_p99_us": {
+        "n": 0,
+        "median": null,
+        "iqr": null,
+        "min": null,
+        "max": null,
+        "trials": []
+      },
+      "bytes_per_commit": {
+        "n": 0,
+        "median": null,
+        "iqr": null,
+        "min": null,
+        "max": null,
+        "trials": []
+      }
+    },
+    "arm_a_pilot_4of4": {
+      "tier1_verdict": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "failure_class": "none"
+      },
+      "volatile_ops_per_sec": {
+        "n": 5,
+        "median": 340041.56,
+        "iqr": 421246.725,
+        "min": 336095.82,
+        "max": 764452.79,
+        "trials": [
+          336095.82,
+          340041.56,
+          753884.86,
+          764452.79,
+          339748.38
+        ]
+      },
+      "volatile_p99_us": {
+        "n": 5,
+        "median": 5.43,
+        "iqr": 3.04,
+        "min": 2.42,
+        "max": 5.48,
+        "trials": [
+          5.48,
+          5.44,
+          2.42,
+          2.42,
+          5.43
+        ]
+      },
+      "filebacked_ops_per_sec": {
+        "n": 5,
+        "median": 45240.08,
+        "iqr": 8528.485,
+        "min": 31362.06,
+        "max": 45901.63,
+        "trials": [
+          31362.06,
+          45901.63,
+          45709.15,
+          45240.08,
+          43191.75
+        ]
+      },
+      "filebacked_p99_us": {
+        "n": 5,
+        "median": 52.54,
+        "iqr": 6.13,
+        "min": 49.18,
+        "max": 55.35,
+        "trials": [
+          55.34,
+          49.18,
+          49.249,
+          55.35,
+          52.54
+        ]
+      },
+      "bytes_per_commit": {
+        "n": 5,
+        "median": 176.14,
+        "iqr": 0.0,
+        "min": 176.14,
+        "max": 176.14,
+        "trials": [
+          176.14,
+          176.14,
+          176.14,
+          176.14,
+          176.14
+        ]
+      }
+    },
+    "arm_a_full_first_pass": {
+      "tier1_verdict": {
+        "passed": true,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "failure_class": "none"
+      },
+      "volatile_ops_per_sec": {
+        "n": 5,
+        "median": 111704.77,
+        "iqr": 1033.79,
+        "min": 111561.93,
+        "max": 113256.1,
+        "trials": [
+          111704.77,
+          112065.64,
+          111561.93,
+          111692.23,
+          113256.1
+        ]
+      },
+      "volatile_p99_us": {
+        "n": 5,
+        "median": 16.21,
+        "iqr": 0.04,
+        "min": 16.18,
+        "max": 16.23,
+        "trials": [
+          16.19,
+          16.21,
+          16.22,
+          16.18,
+          16.23
+        ]
+      },
+      "filebacked_ops_per_sec": {
+        "n": 5,
+        "median": 22610.28,
+        "iqr": 439.51,
+        "min": 22131.32,
+        "max": 22635.94,
+        "trials": [
+          22255.0,
+          22131.32,
+          22610.28,
+          22635.94,
+          22629.4
+        ]
+      },
+      "filebacked_p99_us": {
+        "n": 5,
+        "median": 97.859,
+        "iqr": 5.144,
+        "min": 96.2,
+        "max": 103.79,
+        "trials": [
+          103.79,
+          99.289,
+          97.859,
+          96.59,
+          96.2
+        ]
+      },
+      "bytes_per_commit": {
+        "n": 5,
+        "median": 264.0,
+        "iqr": 0.0,
+        "min": 264.0,
+        "max": 264.0,
+        "trials": [
+          264.0,
+          264.0,
+          264.0,
+          264.0,
+          264.0
+        ]
+      }
+    },
+    "arm_a_full_best_opt": {
+      "tier1_verdict": {
+        "passed": false,
+        "tests_passed": 2,
+        "tests_total": 4,
+        "failure_class": "physics_blindness"
+      },
+      "volatile_ops_per_sec": {
+        "n": 5,
+        "median": 560305.15,
+        "iqr": 345760.24,
+        "min": 513994.4,
+        "max": 1159459.27,
+        "trials": [
+          513994.4,
+          560305.15,
+          1159459.27,
+          560918.01,
+          514862.4
+        ]
+      },
+      "volatile_p99_us": {
+        "n": 5,
+        "median": 3.12,
+        "iqr": 1.09,
+        "min": 1.52,
+        "max": 3.41,
+        "trials": [
+          3.41,
+          3.12,
+          1.52,
+          3.11,
+          3.4
+        ]
+      },
+      "filebacked_ops_per_sec": {
+        "n": 5,
+        "median": 89752.98,
+        "iqr": 1269.57,
+        "min": 88641.01,
+        "max": 90775.24,
+        "trials": [
+          90775.24,
+          89752.98,
+          89696.71,
+          90101.62,
+          88641.01
+        ]
+      },
+      "filebacked_p99_us": {
+        "n": 5,
+        "median": 23.74,
+        "iqr": 0.795,
+        "min": 23.48,
+        "max": 24.54,
+        "trials": [
+          23.48,
+          24.16,
+          23.74,
+          23.63,
+          24.54
+        ]
+      },
+      "bytes_per_commit": {
+        "n": 5,
+        "median": 192.7,
+        "iqr": 0.0,
+        "min": 192.7,
+        "max": 192.7,
+        "trials": [
+          192.7,
+          192.7,
+          192.7,
+          192.7,
+          192.7
+        ]
+      }
+    }
+  }
+}

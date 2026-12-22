@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+target/
+*.o
+*.a
+*.so
+*.dylib
+.DS_Store
+third_party/
+out/
+*.log
+*.out

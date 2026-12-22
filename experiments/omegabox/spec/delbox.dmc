@@ -1,0 +1,57 @@
+// Experiment E6 Step 1 (2-way collapse): SpecFS x DeltaBox
+// Strictly typed exterior boundary contract (`boundaryc` v0.2).
+boundary DelBox[t: Thread, b: Branch, c: Checkpoint, k: ExecCall] {
+  port PosixVFS(t: Thread, op: PosixOp, args: Bytes) -> PosixStatus,
+       SessionStatus() -> StatusInfo,
+       CheckpointCreate(ckpt_id_opt: Option<String>) -> CkptInfo,
+       BranchCreate(name: String, from_ref: Option<String>) -> BranchInfo,
+       BranchSwitch(name: String) -> ActiveInfo,
+       CheckpointRestore(ckpt_id: String, branch_opt: Option<String>) -> RestoreInfo,
+       DiffList(branch_opt: Option<String>, against_opt: Option<String>) -> DiffSets,
+       ChangesCommit(branch_opt: Option<String>) -> Committed(CommitInfo) | ProjectConflict(List<String>),
+       ChangesAbort(branch_opt: Option<String>, reset_all: Bool) -> AbortResult,
+       SessionExec(k: ExecCall, argv: List<String>, timeout_ms: Option<Int>, cwd_opt: Option<String>) -> ProcResult,
+       SessionStop() -> Bool
+
+  state host_tree: FsTree,
+        base_ckpt: Checkpoint,
+        ckpt_dag: Map<Checkpoint, FsTree>,
+        branch_fs: Map<Branch, FsTree>,
+        active_branch: Branch,
+        open_handles: Set<FileHandle>
+
+  assume concurrent_vfs_threads(t) and fuse_kernel_cache_coherency
+  assume arbitrary_mcts_tree_schedules(b, c) and bounded_ram(MemBudget)
+  assume untrusted_subprocesses(k) and external_host_mutations(host_tree)
+
+  // B1: PosixMemFS[t] linearizable POSIX-over-FUSE guarantees on active_branch
+  guarantee always linearizable_posix_ops(branch_fs[active_branch], open_handles)
+  guarantee always (PosixRead(t, fh, off, n) == slice(content(fh), off, n))
+  guarantee always (PosixWrite(t, fh, off, d) and off > size => zero_fill_sparse_gap)
+  guarantee always (PosixTruncate(t, p, sz) => size(branch_fs[active_branch][p]) == sz)
+  guarantee always (PosixRename(t, src, dst) => atomic_replace(branch_fs[active_branch], src, dst))
+  guarantee always (PosixUnlink(t, p) and open_fh(p) => readable_until_release(open_handles, p))
+  guarantee always (PosixSymlink(t, tgt, p) => PosixReadlink(t, p) == tgt)
+  guarantee always valid_posix_errno(op, branch_fs[active_branch])
+  guarantee always (in_memory_only(ckpt_dag, branch_fs) and no_temp_dir_backing)
+
+  // B2: DeltaTree[b, c] MCTS checkpoint/restore DAG + branching + diff/commit/abort
+  guarantee always (CheckpointCreate(c) => immutable_dag_node(ckpt_dag[c], branch_fs[active_branch]))
+  guarantee always (BranchCreate(b, ref) => branch_fs[b] == resolve_tree(ref))
+  guarantee always (BranchSwitch(b) => mount_view == branch_fs[b] and branches_isolated(b))
+  guarantee always (CheckpointRestore(c, b) => branch_fs[b] == ckpt_dag[c] and ckpt_dag_intact)
+  guarantee always (DiffList(b, ref) == exact_structural_diff(resolve_tree(ref), branch_fs[b]))
+  guarantee always (before_commit => sha256(host_fs) == sha256(host_tree))
+  guarantee always (host_modified_externally(host_tree) and ChangesCommit(b) => err_project_conflict and host_unchanged)
+  guarantee always (no_host_conflict and ChangesCommit(b) => host_fs == branch_fs[b] and base_ckpt_updated)
+  guarantee always (ChangesAbort(b, all) => host_unchanged and prompt_memory_reclaim(b, all))
+
+  // B3: ConfinedExec[k] & lifecycle guarantees (harness-agnostic)
+  guarantee always (SessionExec(k, argv, T) => cwd_in_mount and no_host_dir_writes and no_orphan_procs_after(T))
+  guarantee always (deadlock_free and (op_invoked => eventually_T op_returns))
+  guarantee always (SessionStop() => clean_unmount and zero_leaked_children)
+  guarantee always (host_writes_confined_to_commit_only and zero_stale_kernel_dentry_on_switch_or_restore)
+  guarantee always (open_handles_survive_checkpoint_and_restore and deterministic_sorted_diff_and_status)
+
+  objective minimize (total_replay_ms + 10 * ckpt_p95_ms + 10 * restore_p95_ms)
+}
